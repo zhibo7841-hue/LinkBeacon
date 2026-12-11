@@ -19,11 +19,9 @@ NetworkToolbox 已在 v0.5.0 更名为 LinkBeacon。Android application ID
 
 ## 开发状态
 
-- **最新稳定版本：** [v0.10.0](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.0)
-- **交付状态：** GitHub、Google Play 和双语隐私政策均已发布；v0.10.0 整个版本周期正式交付完成。
-- Google Play 发布以维护者确认为依据，此处不推定具体发布时间。
+**GitHub v0.10.1 已发布。** 本次维护更新修复跨网段局域网发现误报，改善切换网络后的状态刷新，新增印度尼西亚语、西班牙语和巴西葡萄牙语，并优化多语言文字显示和数字格式。
 
-**v0.10.1 候选版，待最终验收。** 此次维护更新修正跨网段局域网发现误报，改善切网后状态刷新，新增印尼语、西班牙语和巴西葡萄牙语，并优化本地化文字显示和数字格式。
+Google Play 当前版本为 v0.10.0，v0.10.1 的 Play 更新待发布。
 
 ### v0.10.0 — 更清晰的网络观察与分析
 
@@ -125,11 +123,7 @@ LinkBeacon 展示检测事实、可能原因和排障建议。当现有证据无
 
 ## 语言支持
 
-v0.10.0 支持：
-
-- English。
-- 简体中文。
-- 跟随系统语言。
+可在设置中选择英语、简体中文、印度尼西亚语、西班牙语或巴西葡萄牙语，也可跟随系统语言。
 
 繁体中文目前不是独立完成本地化的语言。Android 13 及以上版本支持系统级
 单应用语言入口；Android 12 使用 App 内兼容的语言设置入口。
@@ -154,14 +148,13 @@ LinkBeacon 只会为了执行用户主动选择的检测而访问网络。这不
 
 ## 下载
 
-最新稳定版本为 **v0.10.0**：
+正式签名的 v0.10.1 APK 适用于 Android 12 及以上版本。
 
-- [下载 LinkBeacon-v0.10.0.apk](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.0/LinkBeacon-v0.10.0.apk)
-- [下载 SHA-256 校验文件](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.0/LinkBeacon-v0.10.0.apk.sha256)
-- [查看 v0.10.0 GitHub Release](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.0)
+- [下载 LinkBeacon-v0.10.1.apk](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.1/LinkBeacon-v0.10.1.apk)
+- [下载 SHA256SUMS.txt 校验文件](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.1/SHA256SUMS.txt)
+- [查看 v0.10.1 发布说明](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
 
-对应 SHA-256 校验文件与 Release 附件一同提供。已验证从正式 v0.9.1 安装原位
-升级，无需清除本地数据。
+Android 12 真机从已发布的 v0.10.0 APK 原位升级后，原有 4 条历史记录及应用语言设置均保留。
 
 之前的 [v0.9.0 Release](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.9.0)：
 [APK](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.9.0/LinkBeacon-v0.9.0.apk)

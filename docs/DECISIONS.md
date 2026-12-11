@@ -1,5 +1,13 @@
 # Decision Log
 
+## Task 213 — v0.10.1 GitHub release
+
+On 2026-12-11 the maintainer approved the Task 212 candidate for publication. The v0.10.1 tag points to the frozen release source. The APK downloaded from the public release matched the approved candidate byte for byte. Its SHA-256 is `534FC9EC1CC7404C61914FC2F1B1C5EFBB6E1E4F72C33FBC829DA8F022C69634`. [Release notes and assets](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
+
+- On Android 12, automated device checks verified the in-place upgrade from v0.10.0, preservation of four History entries and the selected language, cold starts in all five languages, updated network details after a Wi-Fi change, and a routed TCP response excluded from the device count. No existing favorite, profile or Wake-on-LAN sample was visible for field-level migration verification.
+- The maintainer confirmed manual acceptance on Android 17 using the Task 212 official candidate APK. Individual pages and scenarios were not enumerated. Task 211-A's earlier Android 17 QA observations remain a separate record.
+- Google Play v0.10.1 is pending. The separately signed Task 212 upload bundle was retained. Availability of version code 13 across Play tracks and drafts remains unverified.
+
 ## Task 212 — v0.10.1 candidate preparation
 
 The frozen maintenance candidate uses version code 13, Android 12 as the minimum and target SDK 36. GitHub APKs use the existing app-signing key and Play bundles use the existing upload-key workflow. Final acceptance and publication are pending. The known published baseline is v0.10.0 (12); Play Console availability of code 13 still needs confirmation.

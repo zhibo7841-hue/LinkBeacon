@@ -20,13 +20,9 @@ remains `com.networktoolbox` to preserve upgrade continuity.
 
 ## Development status
 
-- **Latest stable release:** [v0.10.0](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.0)
-- **Delivery:** GitHub and Google Play **Published**; bilingual privacy policy
-  **Published**. The v0.10.0 version cycle is complete.
-- Google Play publication is maintainer-confirmed; no exact publication date
-  is asserted here.
+**GitHub v0.10.1 is available.** This maintenance release improves cross-subnet device discovery and refreshes network details when the connection changes. It adds Indonesian, Spanish and Brazilian Portuguese and improves translated text and number formatting.
 
-**v0.10.1 release candidate · awaiting final acceptance.** This maintenance update improves routed LAN discovery and network-state refresh, adds Indonesian, Spanish and Brazilian Portuguese, and improves localized text and number formatting.
+Google Play currently offers v0.10.0. The v0.10.1 Play update is pending.
 
 ### v0.10.0 — Clearer Network Insights
 
@@ -142,11 +138,7 @@ that the target device powered on or became reachable.
 
 ## Language support
 
-v0.10.0 supports:
-
-- English.
-- Simplified Chinese.
-- Follow system language.
+Choose English, Simplified Chinese, Indonesian, Spanish or Brazilian Portuguese in Settings, or follow the system language.
 
 Traditional Chinese is not currently a separately localized language. On
 Android 13 and later, LinkBeacon integrates with the system per-app language
@@ -172,14 +164,13 @@ the user. This does not mean that diagnostic results are uploaded.
 
 ## Download
 
-The latest stable release is **v0.10.0**:
+Download the signed v0.10.1 APK for Android 12 and later.
 
-- [Download LinkBeacon-v0.10.0.apk](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.0/LinkBeacon-v0.10.0.apk)
-- [Download the SHA-256 checksum](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.0/LinkBeacon-v0.10.0.apk.sha256)
-- [View the v0.10.0 GitHub Release](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.0)
+- [Download LinkBeacon-v0.10.1.apk](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.1/LinkBeacon-v0.10.1.apk)
+- [Download SHA256SUMS.txt](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.10.1/SHA256SUMS.txt)
+- [Read the v0.10.1 release notes](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
 
-The matching SHA-256 checksum is provided with the release assets. An in-place
-upgrade from the formal v0.9.1 installation was verified without clearing local data.
+An in-place upgrade from the published v0.10.0 APK on Android 12 preserved the four existing History entries and the selected app language.
 
 Previous [v0.9.0 Release](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.9.0):
 [APK](https://github.com/zhibo7841-hue/LinkBeacon/releases/download/v0.9.0/LinkBeacon-v0.9.0.apk)

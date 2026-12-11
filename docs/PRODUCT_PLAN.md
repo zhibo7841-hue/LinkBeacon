@@ -161,7 +161,9 @@ category coverage require separate acceptance. See
 
 ## Roadmap
 
-**Current delivered version (2026-11-05 / Task 207): v0.10.0 —
+**Current GitHub release (Task 213): v0.10.1.** The maintainer approved the final candidate. Google Play v0.10.1 is pending. The latest confirmed Play release is v0.10.0. [GitHub release and signed APK](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
+
+**Previous cross-channel release (2026-11-05 / Task 207): v0.10.0 —
 Comprehensive Tester Feedback Optimization.** GitHub: **Published**;
 Google Play: **Published**, based on maintainer confirmation; bilingual privacy
 policy: **Published**. The v0.10.0 version cycle is formally delivered.
@@ -176,17 +178,16 @@ Task 192, Stage C is not included, and no v0.11.0 development is authorized.
 
 Task 209 approved two maintenance changes: correct false
 discoveries in routed custom IPv4 ranges and add Bahasa Indonesia throughout
-the app, including history presentation and locally generated reports. Both
-are implemented in the independent QA build for maintainer acceptance.
+the app, including history presentation and locally generated reports. Both shipped in the signed v0.10.1 GitHub release.
 
 Task 211 adds neutral Spanish (`es`) and Brazilian Portuguese (`pt-BR`).
 Users can follow the system language or select Simplified Chinese, English,
 Bahasa Indonesia, Español or Português (Brasil). This covers the tools,
 structured history and local TXT, Markdown and PDF reports.
 
-Task 212 freezes the maintenance scope for local release-candidate acceptance: version 0.10.1 (code 13), minSdk 31, targetSdk 36. Maintainer acceptance and channel publication are pending.
+Task 212 froze version 0.10.1 (code 13), minSdk 31, targetSdk 36. The Android 12 in-place upgrade, language switching, network refresh and routed LAN false-positive check passed. The maintainer also tested the official candidate APK on Android 17 and accepted it. Individual Android 17 scenarios were not recorded. See the Task 213 entry in [DECISIONS.md](DECISIONS.md) for verification limits.
 
-The published baseline is v0.10.0 (version code 12). Internet speed testing,
+Google Play remains on v0.10.0 (version code 12) pending the separate Play release. Internet speed testing,
 MTU, MTR, DNS Benchmark and IPv6 subnet calculation remain candidates.
 
 ### V0.1
