@@ -87,11 +87,32 @@ class DashboardViewModelTest {
         job.cancel()
     }
 
-    private fun viewModelFor(source: MutableStateFlow<List<HistoryRecord>>) = DashboardViewModel(
+    @Test
+    fun returningSubscriberReadsNewNetworkAfterBackgroundChange() = runTest {
+        val first = NetworkContext.noActiveNetwork()
+        val second = first.copy(activeNetworkAvailable = true, ipv4Address = "192.168.2.42")
+        val network = MutableStateFlow(first)
+        val vm = viewModelFor(MutableStateFlow(emptyList()), network)
+        val firstUi = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(first, vm.uiState.value.networkContext)
+        firstUi.cancel()
+        advanceUntilIdle()
+        assertEquals(NetworkContext.unknown(), vm.uiState.value.networkContext)
+        network.value = second
+        val returned = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        advanceUntilIdle()
+        assertEquals(second, vm.uiState.value.networkContext)
+        returned.cancel()
+    }
+
+    private fun viewModelFor(
+        source: MutableStateFlow<List<HistoryRecord>>,
+        network: Flow<NetworkContext> = flowOf(NetworkContext.unknown()),
+    ) = DashboardViewModel(
         observeNetworkContext = ObserveNetworkContextUseCase(
             object : NetworkRepository {
-                override fun observeNetworkContext(): Flow<NetworkContext> =
-                    flowOf(NetworkContext.unknown())
+                override fun observeNetworkContext(): Flow<NetworkContext> = network
             },
         ),
         observeRecentDiagnosis = ObserveRecentDiagnosisUseCase(

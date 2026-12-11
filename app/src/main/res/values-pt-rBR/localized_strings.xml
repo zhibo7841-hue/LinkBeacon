@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_ui_pdf_saved">Relatório salvo como PDF</string>
+    <string name="app_ui_pdf_failed">Não foi possível salvar o PDF. Tente novamente.</string>
+    <string name="app_ui_pdf_expired">A exportação pendente expirou. Volte ao relatório e exporte novamente.</string>
+    <string name="app_ui_clipboard_label">Relatório do LinkBeacon</string>
+    <string name="app_ui_pdf_expired_retry">A exportação pendente expirou. Selecione Salvar PDF novamente.</string>
+    <string name="app_ui_pdf_busy">Conclua primeiro o salvamento em andamento.</string>
+    <string name="app_ui_pdf_picker_failed">Não foi possível abrir o seletor de arquivos.</string>
+    <string name="app_ui_pdf_share">Compartilhar PDF de diagnóstico</string>
+    <string name="app_ui_pdf_no_app">Nenhum app disponível para compartilhar o PDF.</string>
+    <string name="app_ui_pdf_share_failed">Não foi possível compartilhar o PDF. Tente novamente.</string>
+    <string name="app_ui_type_dns">Consulta DNS</string>
+    <string name="app_ui_type_tcp">Teste de porta TCP</string>
+    <string name="app_ui_type_report">Diagnóstico de rede</string>
+    <string name="app_ui_type_lan">Varredura da rede local</string>
+    <string name="app_ui_type_tls">Verificação SSL/TLS</string>
+    <string name="app_ui_type_website">Diagnóstico de sites</string>
+    <string name="app_ui_type_other">Outro</string>
+    <string name="app_ui_version">Versão %1$s</string>
+    <string name="app_ui_text_saved">Relatório salvo como %1$s</string>
+    <string name="app_ui_text_failed">Não foi possível salvar o relatório de texto. Tente novamente.</string>
+    <string name="app_ui_text_expired">A exportação de texto pendente expirou. Exporte novamente a partir do relatório.</string>
+    <string name="app_ui_text_expired_retry">A exportação pendente expirou. Selecione novamente Salvar TXT ou Markdown.</string>
+    <string name="app_ui_text_busy">Conclua primeiro o salvamento do texto atual.</string>
+    <string name="app_ui_text_picker_failed">Não foi possível abrir o seletor de arquivos para o texto.</string>
+    <string name="app_ui_text_share">Compartilhar relatório de diagnóstico em texto</string>
+    <string name="app_ui_text_no_app">Nenhum app disponível para compartilhar texto.</string>
+    <string name="app_ui_text_share_failed">Não foi possível compartilhar o texto. Tente novamente.</string>
+</resources>

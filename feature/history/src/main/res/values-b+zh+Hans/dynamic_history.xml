@@ -17,7 +17,7 @@
     <string name="history_dynamic_tcp_refused">连接被拒绝（CONNECTION_REFUSED）。</string>
     <string name="history_dynamic_tcp_timeout">TCP 连接超时。</string>
     <string name="history_dynamic_tcp_unreachable">目标返回无路由或网络不可达。</string>
-    <string name="history_dynamic_lan_duration">发现 %1$d 台设备 · %2$s 秒</string>
+    <string name="history_dynamic_lan_duration">发现 %1$d 台设备 · %2$.1f 秒</string>
     <string name="history_dynamic_lan_count">发现 %1$d 台设备</string>
     <string name="history_dynamic_dns_invalid_query">DNS 查询输入无效。</string>
     <string name="history_dynamic_dns_failed">DNS 查询未能成功完成。</string>

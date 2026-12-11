@@ -460,6 +460,21 @@ class DefaultLanDiscoveryEngineTest {
         assertEquals(0, calls.get())
     }
 
+    @Test fun customRangeAcrossPrefixRetainsRoutedTcpSeparatelyFromDevices() = runTest {
+        val network = context("10.0.1.206", 25, gateway = "10.0.1.129")
+        val range = (LanCustomRangeCalculator().calculate("10.0.1.127", "10.0.1.128")
+            as LanCustomRangeResult.Valid).range
+        val engine = DefaultLanDiscoveryEngine(LanHostProbe { ip, config ->
+            if (config.targetOnLocalLink) LanHostProbeResult(ip, listOf(LanDeviceEvidence(LanDiscoveryMethod.TCP)))
+            else LanHostProbeResult(ip, unconfirmedTcp = com.networktoolbox.feature.lanscan.domain.model.LanTcpProbeTrace(
+                53, com.networktoolbox.feature.lanscan.domain.model.LanTcpOutcome.OPEN))
+        })
+        val session = engine.scan(LanScanRequest(network, requestedRange = range), { network })
+        assertEquals(listOf("10.0.1.128"), session.discoveredDevices.map { it.ipAddress })
+        assertEquals(mapOf("10.0.1.127" to 53), session.unconfirmedTcp)
+        assertEquals(1, session.summary.discoveredDeviceCount)
+    }
+
     private fun context(
         address: String,
         prefixLength: Int,

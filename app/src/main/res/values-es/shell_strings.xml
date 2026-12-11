@@ -1,0 +1,15 @@
+<resources>
+    <string name="shell_home">Inicio</string>
+    <string name="shell_tools">Herramientas</string>
+    <string name="shell_devices">Dispositivos</string>
+    <string name="shell_history">Historial</string>
+    <string name="shell_settings">Ajustes</string>
+    <string name="shell_privacy">Privacidad y datos</string>
+    <string name="shell_about">Acerca de</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_system">Seguir el idioma del sistema</string>
+    <string name="language_chinese">简体中文</string>
+    <string name="language_english">English</string>
+    <string name="settings_back">Atrás</string>
+    <string name="settings_cancel">Cancelar</string>
+</resources>

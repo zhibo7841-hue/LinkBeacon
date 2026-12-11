@@ -1,0 +1,11 @@
+<resources>
+    <string name="common_back">Kembali</string>
+    <string name="common_normal">Normal</string>
+    <string name="common_notice">Informasi</string>
+    <string name="common_warning">Peringatan</string>
+    <string name="common_error">Kesalahan</string>
+    <string name="common_unknown">Belum dapat ditentukan</string>
+    <string name="common_running">Sedang berlangsung</string>
+    <string name="common_cancelled">Dihentikan</string>
+    <string name="common_not_executed">Tidak dilakukan</string>
+</resources>

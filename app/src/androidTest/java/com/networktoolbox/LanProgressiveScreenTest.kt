@@ -28,7 +28,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.networktoolbox.core.designsystem.*
 import com.networktoolbox.core.network.data.*
 import com.networktoolbox.core.network.lease.*
-import com.networktoolbox.core.network.ping.DefaultPingSessionEngine
 import com.networktoolbox.feature.lanscan.data.*
 import com.networktoolbox.feature.lanscan.domain.*
 import com.networktoolbox.feature.lanscan.domain.model.*
@@ -297,8 +296,7 @@ class LanProgressiveScreenTest {
         val rangeResult = LanScanRangeCalculator().calculate(network) as LanScanRangeResult.Ready
         val discovery = AtomicLong(-1); val native = AtomicLong(-1); val model = AtomicLong(-1)
         val start = SystemClock.elapsedRealtime(); fun elapsed() = SystemClock.elapsedRealtime() - start
-        val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(DefaultPingSessionEngine(AndroidPingSessionProbe()),
-            AndroidTcpPortChecker(AndroidTcpConnector())))
+        val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(AndroidTcpPortChecker(AndroidTcpConnector())))
         val vm = withContext(Dispatchers.Main) {
             LanScannerViewModel(
                 observeReadiness = ObserveLanScanReadiness { flowOf(LanScanReadiness(network, rangeResult)) },

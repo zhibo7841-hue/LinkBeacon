@@ -34,7 +34,12 @@ object WebExportPdfRenderer {
                     page.canvas.drawText(line.text,40f,74f+i*16f,paint)
                 }
                 paint.isFakeBoldText=false
-                page.canvas.drawText(if(snapshot.chinese) "第 ${index+1} / ${rows.size} 页" else "Page ${index+1} / ${rows.size}",40f,816f,paint)
+                page.canvas.drawText(when (snapshot.language) {
+                    WebExportLanguage.CHINESE -> "第 ${index+1} / ${rows.size} 页"
+                    WebExportLanguage.ENGLISH -> "Page ${index+1} / ${rows.size}"
+                    WebExportLanguage.SPANISH, WebExportLanguage.BRAZILIAN_PORTUGUESE -> "Página ${index+1} / ${rows.size}"
+                    WebExportLanguage.INDONESIAN -> "Halaman ${index+1} / ${rows.size}"
+                },40f,816f,paint)
                 pdf.finishPage(page)
             }
             return ByteArrayOutputStream().use {pdf.writeTo(it);it.toByteArray()}

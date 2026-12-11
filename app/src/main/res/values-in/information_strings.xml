@@ -1,0 +1,27 @@
+<resources>
+    <string name="info_about_title">Tentang</string>
+    <string name="info_app_description">Perangkat analisis dan pemecahan masalah jaringan sumber terbuka untuk Android</string>
+    <string name="info_version_title">Versi</string>
+    <string name="info_version_support">Versi aplikasi terpasang</string>
+    <string name="info_privacy_title">Privasi dan data</string>
+    <string name="info_local_first_title">Penyimpanan lokal</string>
+    <string name="info_local_first_description">Riwayat pengujian yang didukung, salinan laporan tersimpan, dan profil perangkat yang dikelola disimpan secara lokal. Salinan ekspor dan transfer perangkat oleh sistem ditangani secara terpisah.</string>
+    <string name="info_upload_title">Pengujian jaringan</string>
+    <string name="info_upload_description">LinkBeacon tidak mengunggah laporan diagnostik, riwayat, atau profil perangkat secara otomatis ke server LanYun Studio. Pengujian mengirim permintaan yang diperlukan ke target pilihan, resolver DNS Android, target pengujian publik, atau perangkat lokal. Permintaan ini keluar dari perangkat Anda.</string>
+    <string name="info_account_title">Tanpa akun</string>
+    <string name="info_account_description">Anda dapat menggunakan fitur utama tanpa akun.</string>
+    <string name="info_wifi_title">Izin Wi-Fi</string>
+    <string name="info_wifi_description">Android memerlukan izin lokasi presisi dan Layanan Lokasi yang aktif untuk mengamati Wi-Fi sekitar. SSID dan BSSID dapat bersifat sensitif dan berkaitan dengan lokasi. LinkBeacon tidak menjadwalkan pemindaian Wi-Fi di latar belakang.</string>
+    <string name="info_share_title">Ekspor dan bagikan</string>
+    <string name="info_share_description">Penyalinan, ekspor PDF, dan berbagi dilakukan atas permintaan Anda. Periksa laporan sebelum membagikannya. Aplikasi penerima dan penyedia dokumen dapat menyimpan atau mengunggah salinannya.</string>
+    <string name="info_policy_title">Kebijakan privasi</string>
+    <string name="info_policy_description">Kebijakan lengkap dibuka di browser dan memerlukan koneksi internet. Ringkasan ini tersedia secara offline. Salin tautan untuk membaca kebijakan lengkap nanti.</string>
+    <string name="info_policy_open">Lihat kebijakan privasi lengkap</string>
+    <string name="info_policy_copy">Salin tautan kebijakan</string>
+    <string name="info_policy_no_browser">Tidak ada aplikasi yang dapat membuka tautan ini. Salin tautan kebijakan dan buka di browser saat tersedia.</string>
+    <string name="info_policy_open_failed">Kebijakan privasi tidak dapat dibuka. Salin tautan dan coba lagi di browser nanti.</string>
+    <string name="info_policy_copied">Tautan kebijakan disalin.</string>
+    <string name="info_policy_copy_failed">Tautan tidak dapat disalin. URL kebijakan ditampilkan di bawah.</string>
+    <string name="info_policy_contact">Kontak dukungan publik: lydd8086@gmail.com</string>
+    <string name="info_policy_url">https://zhibo7841-hue.github.io/LinkBeacon/privacy/</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_ui_pdf_saved">Informe guardado como PDF</string>
+    <string name="app_ui_pdf_failed">No se pudo guardar el PDF. Inténtalo de nuevo.</string>
+    <string name="app_ui_pdf_expired">La exportación pendiente caducó. Vuelve al informe y expórtalo de nuevo.</string>
+    <string name="app_ui_clipboard_label">Informe de LinkBeacon</string>
+    <string name="app_ui_pdf_expired_retry">La exportación pendiente caducó. Selecciona de nuevo Guardar PDF.</string>
+    <string name="app_ui_pdf_busy">Termina primero la operación de guardado actual.</string>
+    <string name="app_ui_pdf_picker_failed">No se pudo abrir el selector de archivos.</string>
+    <string name="app_ui_pdf_share">Compartir PDF de diagnóstico</string>
+    <string name="app_ui_pdf_no_app">No hay aplicaciones disponibles para compartir el PDF.</string>
+    <string name="app_ui_pdf_share_failed">No se pudo compartir el PDF. Inténtalo de nuevo.</string>
+    <string name="app_ui_type_dns">Consulta DNS</string>
+    <string name="app_ui_type_tcp">Comprobación de puerto TCP</string>
+    <string name="app_ui_type_report">Diagnóstico de red</string>
+    <string name="app_ui_type_lan">Escáner de red local</string>
+    <string name="app_ui_type_tls">Comprobación SSL/TLS</string>
+    <string name="app_ui_type_website">Diagnóstico de sitios web</string>
+    <string name="app_ui_type_other">Otro</string>
+    <string name="app_ui_version">Versión %1$s</string>
+    <string name="app_ui_text_saved">Informe guardado como %1$s</string>
+    <string name="app_ui_text_failed">No se pudo guardar el informe de texto. Inténtalo de nuevo.</string>
+    <string name="app_ui_text_expired">La exportación de texto pendiente caducó. Vuelve a exportar desde el informe.</string>
+    <string name="app_ui_text_expired_retry">La exportación pendiente caducó. Selecciona de nuevo Guardar TXT o Markdown.</string>
+    <string name="app_ui_text_busy">Termina primero de guardar el texto actual.</string>
+    <string name="app_ui_text_picker_failed">No se pudo abrir el selector de archivos de texto.</string>
+    <string name="app_ui_text_share">Compartir informe de diagnóstico en texto</string>
+    <string name="app_ui_text_no_app">No hay aplicaciones disponibles para compartir texto.</string>
+    <string name="app_ui_text_share_failed">No se pudo compartir el texto. Inténtalo de nuevo.</string>
+</resources>

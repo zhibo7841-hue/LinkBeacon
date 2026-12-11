@@ -17,7 +17,7 @@
     <string name="history_dynamic_tcp_refused">Connection refused (CONNECTION_REFUSED).</string>
     <string name="history_dynamic_tcp_timeout">The TCP connection timed out.</string>
     <string name="history_dynamic_tcp_unreachable">No route or network unreachable was reported for this target.</string>
-    <string name="history_dynamic_lan_duration">%1$d devices found · %2$s s</string>
+    <string name="history_dynamic_lan_duration">%1$d devices found · %2$.1f s</string>
     <string name="history_dynamic_lan_count">%1$d devices found</string>
     <string name="history_dynamic_dns_invalid_query">The DNS query input was invalid.</string>
     <string name="history_dynamic_dns_failed">The DNS query did not complete successfully.</string>

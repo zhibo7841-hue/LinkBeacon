@@ -5,6 +5,8 @@ import androidx.core.os.LocaleListCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -83,7 +85,7 @@ internal fun LanguageSettingsScreen(onBack: () -> Unit) {
         onDismissRequest = { showDialog = false },
         title = { Text(stringResource(R.string.settings_language)) },
         text = {
-            Column(Modifier.selectableGroup()) {
+            Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
                 AppLanguage.entries.forEach { language ->
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 48.dp)
@@ -108,5 +110,8 @@ internal fun LanguageSettingsScreen(onBack: () -> Unit) {
 private fun AppLanguage.labelRes() = when (this) {
     AppLanguage.SYSTEM -> R.string.language_system
     AppLanguage.SIMPLIFIED_CHINESE -> R.string.language_chinese
+    AppLanguage.INDONESIAN -> R.string.language_indonesian
+    AppLanguage.SPANISH -> R.string.language_spanish
+    AppLanguage.BRAZILIAN_PORTUGUESE -> R.string.language_brazilian_portuguese
     AppLanguage.ENGLISH -> R.string.language_english
 }

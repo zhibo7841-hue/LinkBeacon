@@ -1,0 +1,14 @@
+<resources>
+    <string name="subnet_title">Subred IPv4</string>
+    <string name="subnet_input">Entrada</string>
+    <string name="subnet_address">Dirección IPv4/CIDR</string>
+    <string name="subnet_calculate">Calcular</string>
+    <string name="subnet_result">Resultado del cálculo</string>
+    <string name="subnet_completed">Completado</string>
+    <string name="subnet_mask">Máscara de subred</string>
+    <string name="subnet_network">Dirección de red</string>
+    <string name="subnet_broadcast">Dirección de difusión</string>
+    <string name="subnet_range">Rango de hosts utilizables</string>
+    <string name="subnet_hosts">Hosts utilizables</string>
+    <string name="subnet_invalid">Introduce una dirección IPv4 y un prefijo CIDR válidos.</string>
+</resources>

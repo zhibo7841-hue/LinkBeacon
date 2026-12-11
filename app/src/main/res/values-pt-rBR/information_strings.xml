@@ -1,0 +1,27 @@
+<resources>
+    <string name="info_about_title">Sobre</string>
+    <string name="info_app_description">Ferramentas de código aberto para análise de redes e diagnóstico de problemas no Android</string>
+    <string name="info_version_title">Versão</string>
+    <string name="info_version_support">Versão instalada do app</string>
+    <string name="info_privacy_title">Privacidade e dados</string>
+    <string name="info_local_first_title">Armazenamento local</string>
+    <string name="info_local_first_description">O histórico de testes compatível, os relatórios salvos e os perfis de dispositivos são armazenados localmente. Cópias exportadas e transferências entre dispositivos feitas pelo sistema são tratadas separadamente.</string>
+    <string name="info_upload_title">Testes de rede</string>
+    <string name="info_upload_description">O LinkBeacon não envia automaticamente relatórios de diagnóstico, histórico ou perfis de dispositivos aos servidores da LanYun Studio. Os testes enviam as solicitações necessárias aos destinos selecionados, aos resolvedores DNS do Android, aos alvos públicos de teste ou aos dispositivos locais. Essas solicitações saem do aparelho.</string>
+    <string name="info_account_title">Sem necessidade de conta</string>
+    <string name="info_account_description">Você pode usar os recursos principais sem uma conta.</string>
+    <string name="info_wifi_title">Permissões de Wi-Fi</string>
+    <string name="info_wifi_description">O Android exige permissão de localização precisa e os serviços de localização ativos para observar redes Wi-Fi próximas. SSIDs e BSSIDs podem ser sensíveis e revelar informações de localização. O LinkBeacon não agenda buscas de Wi-Fi em segundo plano.</string>
+    <string name="info_share_title">Exportar e compartilhar</string>
+    <string name="info_share_description">A cópia, a exportação para PDF e o compartilhamento acontecem a seu pedido. Revise os relatórios antes de compartilhar. Apps de destino e provedores de documentos podem guardar ou enviar cópias próprias.</string>
+    <string name="info_policy_title">Política de privacidade</string>
+    <string name="info_policy_description">A política completa abre no navegador e requer conexão com a internet. Este resumo está disponível off-line. Copie o link para ler a política completa depois.</string>
+    <string name="info_policy_open">Ver a política de privacidade completa</string>
+    <string name="info_policy_copy">Copiar link da política</string>
+    <string name="info_policy_no_browser">Nenhum app pode abrir este link. Copie o link da política e abra quando houver um navegador disponível.</string>
+    <string name="info_policy_open_failed">Não foi possível abrir a política de privacidade. Copie o link e tente novamente em um navegador mais tarde.</string>
+    <string name="info_policy_copied">Link da política copiado.</string>
+    <string name="info_policy_copy_failed">Não foi possível copiar o link. A URL da política aparece abaixo.</string>
+    <string name="info_policy_contact">Contato de suporte: lydd8086@gmail.com</string>
+    <string name="info_policy_url">https://zhibo7841-hue.github.io/LinkBeacon/privacy/</string>
+</resources>

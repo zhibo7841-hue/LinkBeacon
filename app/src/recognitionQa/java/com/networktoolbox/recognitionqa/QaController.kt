@@ -8,7 +8,6 @@ import androidx.lifecycle.*
 import com.networktoolbox.core.network.data.*
 import com.networktoolbox.core.network.lease.NetworkLease
 import com.networktoolbox.core.network.model.NetworkContext
-import com.networktoolbox.core.network.ping.DefaultPingSessionEngine
 import com.networktoolbox.feature.lanscan.data.*
 import com.networktoolbox.feature.lanscan.domain.*
 import com.networktoolbox.feature.lanscan.domain.model.*
@@ -115,7 +114,7 @@ class QaController(private val app: Application) : ViewModel() {
                     val ownedGate = QaGate { generation == owned && manager.activeNetwork == captured && ownedLease.revalidate() }
                     gate = ownedGate
                     val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(
-                        DefaultPingSessionEngine(AndroidPingSessionProbe()), AndroidTcpPortChecker()))
+                        AndroidTcpPortChecker()))
                     val scan = RunLanScan { config, update ->
                         // Run the existing discovery engine on one validated address per target.
                         // The C0 admission range stays unchanged; it is never enumerated for I/O here.

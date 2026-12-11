@@ -1,0 +1,24 @@
+<resources>
+    <string name="history_dynamic_average">Rata-rata %1$s ms</string>
+    <string name="history_dynamic_loss">Paket hilang %1$s%%</string>
+    <string name="history_dynamic_records">%1$s: %2$d rekaman</string>
+    <string name="history_dynamic_ping_excellent">Koneksi stabil tanpa kehilangan paket yang signifikan selama pengamatan.</string>
+    <string name="history_dynamic_ping_variable">Target dapat dijangkau, dengan sedikit latensi atau variasi.</string>
+    <string name="history_dynamic_ping_poor">Teramati latensi atau kehilangan paket yang signifikan.</string>
+    <string name="history_dynamic_dns_success">Resolusi DNS berhasil.</string>
+    <string name="history_dynamic_dns_no_records">Kueri selesai tanpa mengembalikan rekaman yang diminta.</string>
+    <string name="history_dynamic_dns_nxdomain">DNS melaporkan bahwa nama yang dicari tidak ada (NXDOMAIN).</string>
+    <string name="history_dynamic_dns_partial">Sebagian kueri DNS berhasil, sebagian lainnya mengalami kesalahan.</string>
+    <string name="history_dynamic_dns_timeout">Waktu kueri DNS habis.</string>
+    <string name="history_dynamic_dns_network_error">Kueri DNS mengalami kesalahan jaringan.</string>
+    <string name="history_dynamic_dns_invalid_response">Respons DNS tidak dapat diuraikan dengan andal.</string>
+    <string name="history_dynamic_tcp_connected">Koneksi TCP tersambung.</string>
+    <string name="history_dynamic_tcp_refused">Koneksi ditolak (CONNECTION_REFUSED).</string>
+    <string name="history_dynamic_tcp_timeout">Waktu koneksi TCP habis.</string>
+    <string name="history_dynamic_tcp_unreachable">Dilaporkan bahwa tidak ada rute atau jaringan tidak dapat dijangkau untuk target ini.</string>
+    <string name="history_dynamic_lan_duration">%1$d perangkat ditemukan · %2$.1f dtk</string>
+    <string name="history_dynamic_lan_count">%1$d perangkat ditemukan</string>
+    <string name="history_dynamic_dns_invalid_query">Masukan kueri DNS tidak valid.</string>
+    <string name="history_dynamic_dns_failed">Kueri DNS gagal diselesaikan.</string>
+    <string name="history_dynamic_tcp_internal_error">Pemeriksaan TCP mengalami kesalahan internal.</string>
+</resources>

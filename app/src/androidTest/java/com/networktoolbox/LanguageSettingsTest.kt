@@ -157,7 +157,8 @@ class LanguageSettingsTest {
         }
         old.application.registerActivityLifecycleCallbacks(callbacks)
         try {
-            changeAndVerify { selectLanguage("English") }
+            changeAndVerify { selectLanguage("Bahasa Indonesia") }
+            assertEquals("Bahasa", text(R.string.settings_language))
             lateinit var recreated: MainActivity
             compose.activityRule.scenario.onActivity {
                 assertEquals("Locale recreation must start after the dialog window is detached", listOf(0), rootsAtPause)
@@ -179,6 +180,9 @@ class LanguageSettingsTest {
     @Test fun dismissAndReselectLanguageDoNotRecreateOrStartWork() {
         val selectedLabel = when (AppLanguage.fromLanguageTags(original)) {
             AppLanguage.SYSTEM -> text(R.string.language_system)
+            AppLanguage.SPANISH -> "Español"
+            AppLanguage.BRAZILIAN_PORTUGUESE -> "Português (Brasil)"
+            AppLanguage.INDONESIAN -> "Bahasa Indonesia"
             AppLanguage.ENGLISH -> "English"
             AppLanguage.SIMPLIFIED_CHINESE -> "简体中文"
             null -> error("Unsupported test locale: $original")
@@ -220,11 +224,51 @@ class LanguageSettingsTest {
         assertEquals(1, history.writes)
     }
 
+    @Test fun indonesianSwitchCancelReselectAndReturnToEnglish() {
+        menu(); clickText(text(R.string.shell_settings))
+        choose("English")
+        compose.waitForIdle()
+        changeAndVerify { choose("Español") }
+        assertEquals("Ajustes", text(R.string.shell_settings))
+        changeAndVerify { choose("Português (Brasil)") }
+        assertEquals("Configurações", text(R.string.shell_settings))
+        changeAndVerify { choose("Bahasa Indonesia") }
+        clickText("Bahasa"); clickText("Batal")
+        val owner = compose.activity
+        choose("Bahasa Indonesia")
+        compose.waitForIdle()
+        assertSame(owner, compose.activity)
+        changeAndVerify { choose("简体中文") }
+        changeAndVerify { choose("English") }
+        assertEquals(0, fixture.scanStarts)
+        assertEquals(0, history.writes)
+    }
+
+    @Test fun pluralSelectionUsesTheMatchedLanguage() {
+        val addresses = com.networktoolbox.feature.lanscan.R.plurals.lan_address_count
+        compose.activityRule.scenario.onActivity { activity ->
+            val cases = mapOf(
+                "es-MX" to listOf("0 direcciones", "1 dirección", "2 direcciones"),
+                "pt-BR" to listOf("0 endereço", "1 endereço", "2 endereços"),
+            )
+            for ((tag, expected) in cases) {
+                val configuration = android.content.res.Configuration(activity.resources.configuration)
+                configuration.setLocales(LocaleList.forLanguageTags(tag))
+                val resources = activity.createConfigurationContext(configuration).resources
+                expected.forEachIndexed { count, label ->
+                    assertEquals(tag, label, resources.getQuantityString(addresses, count, count))
+                }
+            }
+        }
+    }
+
     @Test fun resourceMatcherUsesFullLanguageListAndScript() {
         // Test-only isolated resource contexts, never a production Configuration override.
         compose.activityRule.scenario.onActivity { activity ->
             for ((tags, expected) in listOf(
-                "en-US" to "Settings", "zh-Hans-CN" to "设置", "ja" to "Settings",
+                "id-ID" to "Pengaturan", "in-ID" to "Pengaturan", "en-US" to "Settings", "zh-Hans-CN" to "设置", "ja" to "Settings",
+                "es" to "Ajustes", "es-MX" to "Ajustes", "es-ES" to "Ajustes",
+                "pt-BR" to "Configurações", "pt-PT" to "Configurações", "ja,pt-BR" to "Configurações",
                 "ja,zh-Hans-CN" to "设置", "zh-Hant-TW" to "Settings",
                 "zh-Hant-HK" to "Settings", "zh-Hant-MO" to "Settings",
             )) {
@@ -233,6 +277,16 @@ class LanguageSettingsTest {
                 val actual = activity.createConfigurationContext(config).getString(R.string.shell_settings)
                 android.util.Log.i("Task081-Locale", "$tags -> $actual")
                 assertEquals(tags, expected, actual)
+                val reportLanguage = activity.createConfigurationContext(config).getString(
+                    com.networktoolbox.feature.webdiagnostics.R.string.web_export_language_tag)
+                val expectedTag = when (expected) {
+                    "Ajustes" -> "es"
+                    "Configurações" -> "pt-BR"
+                    "设置" -> "zh-Hans"
+                    "Pengaturan" -> "id"
+                    else -> "en"
+                }
+                assertEquals("$tags export language", expectedTag, reportLanguage)
             }
         }
     }

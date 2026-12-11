@@ -1,0 +1,11 @@
+<resources>
+    <string name="common_back">Atrás</string>
+    <string name="common_normal">Normal</string>
+    <string name="common_notice">Aviso</string>
+    <string name="common_warning">Advertencia</string>
+    <string name="common_error">Error</string>
+    <string name="common_unknown">Sin determinar</string>
+    <string name="common_running">En curso</string>
+    <string name="common_cancelled">Detenido</string>
+    <string name="common_not_executed">Sin ejecutar</string>
+</resources>

@@ -13,27 +13,39 @@ class CoreUiResourceParityTest {
         .first { File(it, "settings.gradle.kts").exists() }
     private val modules = listOf("app", "core/designsystem", "feature/dashboard", "feature/lanscan",
         "feature/ping", "feature/dns", "feature/port", "feature/traceroute", "feature/subnet",
-        "feature/history", "feature/report", "feature/wifi", "feature/rdap")
+        "feature/history", "feature/report", "feature/wifi", "feature/rdap", "feature/webdiagnostics")
 
-    @Test fun englishAndHansKeysQuantitiesAndPlaceholdersMatch() {
+    private val locales = mapOf(
+        "values" to "en", "values-b+zh+Hans" to "zh-Hans", "values-in" to "id",
+        "values-es" to "es", "values-pt-rBR" to "pt-BR",
+    )
+
+    @Test fun localizedKeysQuantitiesAndPlaceholdersMatch() {
         for (module in modules) {
             val en = entries(File(root, "$module/src/main/res/values"))
-            val zh = entries(File(root, "$module/src/main/res/values-b+zh+Hans"))
-            assertEquals("$module keys/quantities", en.keys, zh.keys)
-            for (key in en.keys) {
-                assertEquals("$module:$key arguments", signature(en.getValue(key)), signature(zh.getValue(key)))
-                if (key != "language_chinese") assertFalse("$module:$key English default contains Chinese", Regex("[一-龥]").containsMatchIn(en.getValue(key)))
+            for ((directory, tag) in locales) {
+                val values = entries(File(root, "$module/src/main/res/$directory"))
+                assertEquals("$module:$tag resource names", en.keys.map { it.substringBefore("/") }.toSet(),
+                    values.keys.map { it.substringBefore("/") }.toSet())
+                for ((key, value) in values) {
+                    val reference = en[key] ?: en.getValue(key.substringBefore("/") + "/other")
+                    assertEquals("$module:$tag:$key arguments", signature(reference), signature(value))
+                }
+                for (name in en.keys.filter { it.endsWith("/other") }.map { it.substringBefore("/") }) {
+                    assertTrue("$module:$tag:$name other", "$name/other" in values)
+                    if (tag in setOf("en", "es", "pt-BR")) {
+                        assertTrue("$module:$tag:$name one", "$name/one" in values)
+                    }
+                }
             }
+            for ((key, value) in en) if (key != "language_chinese")
+                assertFalse("$module:$key English default contains Chinese", Regex("[一-龥]").containsMatchIn(value))
         }
     }
 
-    @Test fun pluralsHaveOneAndOtherAndFormatsAreValid() {
-        for (module in modules) for (locale in listOf("values", "values-b+zh+Hans")) {
+    @Test fun formatsAreValidInEachLocale() {
+        for (module in modules) for ((locale, tag) in locales) {
             val values = entries(File(root, "$module/src/main/res/$locale"))
-            values.filterKeys { it.contains("/") }.keys.groupBy { it.substringBefore("/") }.forEach { (name, keys) ->
-                assertTrue("$module:$name one", "$name/one" in keys)
-                assertTrue("$module:$name other", "$name/other" in keys)
-            }
             values.forEach { (key, value) -> signature(value) // also rejects unmatched percent escapes
                 val matches = format.findAll(value).filter { it.groupValues[4] != "%" }.toList()
                 val args = arrayOfNulls<Any>(matches.maxOfOrNull { it.groupValues[1].toInt() } ?: 0)
@@ -44,7 +56,7 @@ class CoreUiResourceParityTest {
                         else -> "example"
                     }
                 }
-                try { String.format(Locale.US, value, *args) }
+                try { String.format(Locale.forLanguageTag(tag), value, *args) }
                 catch (error: Exception) { fail("$module:$locale:$key invalid format: $error") }
             }
         }

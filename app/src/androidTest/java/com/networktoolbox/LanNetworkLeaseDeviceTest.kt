@@ -1,5 +1,15 @@
 package com.networktoolbox
 
+import com.networktoolbox.feature.lanscan.domain.DefaultLanDiscoveryEngine
+import com.networktoolbox.feature.lanscan.domain.LanCustomRangeCalculator
+import com.networktoolbox.feature.lanscan.domain.LanCustomRangeResult
+import com.networktoolbox.feature.lanscan.domain.RunLanScanUseCase
+import com.networktoolbox.feature.lanscan.domain.model.LanScanProbeConfig
+import com.networktoolbox.feature.lanscan.domain.model.LanScanStatus
+import com.networktoolbox.feature.lanscan.data.AndroidLanHostProbe
+import com.networktoolbox.core.common.history.HistoryRecorder
+import com.networktoolbox.core.network.model.ConnectionType
+import com.networktoolbox.core.network.data.AndroidTcpPortChecker
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiManager
@@ -52,6 +62,40 @@ class LanNetworkLeaseDeviceTest {
             assertEquals(0, notifications.get())
             assertTrue(lease.revalidate())
         } finally { lease?.close() }
+    }
+
+    @Test fun runningSampleScanStopsOnRealWifiLoss() = runBlocking {
+        val args = InstrumentationRegistry.getArguments()
+        org.junit.Assume.assumeTrue(args.getString("switchDuringScan") == "true")
+        requireQa()
+        val ip = requireNotNull(args.getString("sampleIp"))
+        val range = (LanCustomRangeCalculator()
+            .calculate(ip, ip) as LanCustomRangeResult.Valid).range
+        val repository = AndroidNetworkRepository(context)
+        val ready = repository.observeNetworkContext().first()
+        assertEquals(ConnectionType.WIFI, ready.connectionType)
+        val entered = CompletableDeferred<Unit>()
+        val probe = AndroidLanHostProbe(AndroidTcpPortChecker())
+        val engine = DefaultLanDiscoveryEngine(
+            hostProbe = { address, config ->
+                entered.complete(Unit)
+                probe.probe(address, config)
+            },
+        )
+        val writes = AtomicInteger()
+        val run = RunLanScanUseCase(repository, engine,
+            HistoryRecorder { writes.incrementAndGet(); Unit })
+        try {
+            val scan = async { run.invokeWithRange(range,
+                LanScanProbeConfig()) {} }
+            withTimeout(8000) { entered.await() }
+            shell("svc wifi disable")
+            assertEquals(LanScanStatus.NETWORK_CHANGED,
+                withTimeout(10000) { scan.await() }.status)
+            assertEquals(0, writes.get())
+        } finally {
+            shell("svc wifi enable")
+        }
     }
 
     @Test fun wifiLossInvalidatesOnceAndReacquireUsesNewLease() = runBlocking {

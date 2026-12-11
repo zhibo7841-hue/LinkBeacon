@@ -105,6 +105,72 @@ class WebExportDeviceTest {
         }
         Log.i("B4-QA","4 sources x 2 languages copy/native multipage PDF PASS; export starts/writes delta=0")
     }
+    @Test fun localizedSavedWebAndTlsExports() {
+        val locales = mapOf("id" to "Waktu ekspor (UTC)", "es" to "Hora de exportación (UTC)",
+            "pt-BR" to "Horário da exportação (UTC)")
+        for ((tag, marker) in locales) for (website in listOf(true, false)) {
+            val records = openCase(website, saved = true, zh = false, index = 9)
+            val baseline = counters()
+            locale(tag)
+            action("copy")
+            val exportOwner = owner()
+            compose.waitUntil(5000) { !exportOwner.busy }
+            val source = WebExportSource.restored(requireNotNull(
+                WebDiagnosticsHistorySnapshotResolver.resolve(records.single())), records.single().id)
+            val doc = WebExportMapper.freeze(source, WebExportLanguage.from(java.util.Locale.forLanguageTag(tag)), WebExportFixtures.timestamp)
+            val kind = if (website) "web" else "tls"
+            val dir = File(ins.targetContext.filesDir, "task211/$tag").apply { mkdirs() }
+            File(dir, "$kind.txt").writeText(doc.text())
+            File(dir, "$kind.md").writeText(doc.markdown())
+            val file = File(dir, "$kind.pdf").apply { writeBytes(WebExportPdfRenderer.render(doc)) }
+            PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)).use { assertTrue(it.pageCount > 0) }
+            assertTrue(doc.text().contains(marker))
+            assertTrue(doc.markdown().contains(marker))
+            WebExportFixtures.secrets.forEach { assertFalse(it in doc.text()) }
+            compose.runOnIdle {
+                val copied = compose.activity.getSystemService(ClipboardManager::class.java).primaryClip!!.getItemAt(0).text
+                assertTrue("$tag UI export", marker in copied)
+            }
+            assertEquals(records, history.records.value)
+            assertEquals(baseline, counters())
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+        }
+    }
+
+    @Test fun saveLocalizedReportFormatsThroughDocumentsUi() {
+        Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("localizedSaf") == "true")
+        for ((tag, marker) in mapOf("es" to "Hora de exportación", "pt-BR" to "Horário da exportação")) {
+            val original = openCase(website = true, saved = true, zh = false, index = 211)
+            val baseline = counters()
+            locale(tag)
+            val model = owner()
+            for (format in WebExportFormat.entries) {
+                action("save_" + format.name.lowercase(java.util.Locale.ROOT))
+                compose.waitUntil(15000) { model.uiState.value?.phase == WebExportPhase.PICKER }
+                val filename = requireNotNull(model.uiState.value).fileName
+                clickActualLocalSave(filename)
+                compose.waitUntil(15000) { !model.busy }
+                val bytes = ParcelFileDescriptor.AutoCloseInputStream(
+                    automation.executeShellCommand("cat /sdcard/Download/$filename")
+                ).use { it.readBytes() }
+                if (format == WebExportFormat.PDF) assertTrue(bytes.decodeToString(0, 4) == "%PDF")
+                else assertTrue(marker in bytes.decodeToString())
+                val dir = File(ins.targetContext.filesDir, "task211/$tag").apply { mkdirs() }
+                File(dir, "saved.${format.extension}").writeBytes(bytes)
+                Log.i("Task211-SAF", "$tag $filename ${bytes.size} bytes")
+            }
+            assertEquals(original, history.records.value)
+            assertEquals(baseline, counters())
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+        }
+    }
+
     @Test fun longUnicodeAndDomainPdfPaginatesWithoutDroppingRows() {
         val target=("a".repeat(60)+".").repeat(3)+"example.com"
         val base=WebExportMapper.freeze(WebExportSource.Tls(WebExportFixtures.tls().copy(normalizedTarget=target),WebExportFixtures.timestamp),true,WebExportFixtures.timestamp+100)

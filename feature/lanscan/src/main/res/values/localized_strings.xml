@@ -88,4 +88,7 @@
     <string name="lan_scan_first_for_identity">Run a LAN scan first to classify devices by observed identity.</string>
     <string name="lan_identity_filter_basis">Based on roles and identity information observed in this scan, not manually saved names. A network name does not confirm a manufacturer or model. Unknown identity does not mean the device failed.</string>
     <string name="lan_no_identity_filter_match">No devices match this identity filter in the current observations.</string>
+    <string name="lan_unconfirmed_tcp">Unconfirmed TCP responses (%1$d)</string>
+    <string name="lan_unconfirmed_tcp_help">Connections opened on the path to these addresses. A gateway or proxy may have answered. These addresses are excluded from the device count.</string>
+    <string name="lan_hide_details">Hide details</string>
 </resources>

@@ -1,0 +1,14 @@
+<resources>
+    <plurals name="lan_address_count">
+        <item quantity="one">%1$d dirección</item>
+        <item quantity="other">%1$d direcciones</item>
+    </plurals>
+    <plurals name="lan_scannable_count">
+        <item quantity="one">%1$d dirección para escanear</item>
+        <item quantity="other">%1$d direcciones para escanear</item>
+    </plurals>
+    <plurals name="lan_discovered_count">
+        <item quantity="one">Se encontró %1$d dispositivo</item>
+        <item quantity="other">Se encontraron %1$d dispositivos</item>
+    </plurals>
+</resources>

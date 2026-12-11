@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_ui_pdf_saved">Laporan disimpan sebagai PDF</string>
+    <string name="app_ui_pdf_failed">PDF tidak dapat disimpan. Coba lagi.</string>
+    <string name="app_ui_pdf_expired">Permintaan ekspor kedaluwarsa. Kembali ke laporan dan ulangi ekspor.</string>
+    <string name="app_ui_clipboard_label">Laporan LinkBeacon</string>
+    <string name="app_ui_pdf_expired_retry">Permintaan ekspor kedaluwarsa. Pilih Simpan PDF lagi.</string>
+    <string name="app_ui_pdf_busy">Selesaikan penyimpanan yang sedang berlangsung terlebih dahulu.</string>
+    <string name="app_ui_pdf_picker_failed">Pemilih file tidak dapat dibuka.</string>
+    <string name="app_ui_pdf_share">Bagikan PDF diagnostik</string>
+    <string name="app_ui_pdf_no_app">Tidak ada aplikasi untuk membagikan PDF.</string>
+    <string name="app_ui_pdf_share_failed">PDF tidak dapat dibagikan. Coba lagi.</string>
+    <string name="app_ui_type_dns">Pencarian DNS</string>
+    <string name="app_ui_type_tcp">Periksa Port TCP</string>
+    <string name="app_ui_type_report">Diagnosis Jaringan</string>
+    <string name="app_ui_type_lan">Pemindai LAN</string>
+    <string name="app_ui_type_tls">Pemeriksaan SSL/TLS</string>
+    <string name="app_ui_type_website">Diagnostik Situs Web</string>
+    <string name="app_ui_type_other">Lainnya</string>
+    <string name="app_ui_version">Versi %1$s</string>
+    <string name="app_ui_text_saved">Laporan disimpan sebagai %1$s</string>
+    <string name="app_ui_text_failed">Laporan teks tidak dapat disimpan. Coba lagi.</string>
+    <string name="app_ui_text_expired">Permintaan ekspor teks kedaluwarsa. Ulangi ekspor dari laporan.</string>
+    <string name="app_ui_text_expired_retry">Permintaan ekspor kedaluwarsa. Pilih kembali Simpan TXT atau Markdown.</string>
+    <string name="app_ui_text_busy">Selesaikan penyimpanan teks yang sedang berlangsung terlebih dahulu.</string>
+    <string name="app_ui_text_picker_failed">Pemilih file teks tidak dapat dibuka.</string>
+    <string name="app_ui_text_share">Bagikan laporan diagnostik teks</string>
+    <string name="app_ui_text_no_app">Tidak ada aplikasi untuk membagikan teks.</string>
+    <string name="app_ui_text_share_failed">Teks tidak dapat dibagikan. Coba lagi.</string>
+</resources>

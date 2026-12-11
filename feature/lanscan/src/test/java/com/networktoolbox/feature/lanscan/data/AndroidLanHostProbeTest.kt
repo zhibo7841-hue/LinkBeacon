@@ -1,14 +1,9 @@
 package com.networktoolbox.feature.lanscan.data
 
-import com.networktoolbox.core.network.ping.PingMode
-import com.networktoolbox.core.network.ping.PingProtocol
-import com.networktoolbox.core.network.ping.PingQualityLevel
-import com.networktoolbox.core.network.ping.PingSessionEngine
-import com.networktoolbox.core.network.ping.PingSessionResult
-import com.networktoolbox.core.network.ping.PingMethod
 import com.networktoolbox.core.network.tcp.TcpPortChecker
 import com.networktoolbox.core.network.tcp.TcpProbeResult
 import com.networktoolbox.feature.lanscan.domain.model.LanDiscoveryMethod
+import com.networktoolbox.feature.lanscan.domain.model.LanReachabilityTrace
 import com.networktoolbox.feature.lanscan.domain.model.LanReachabilityOutcome
 import com.networktoolbox.feature.lanscan.domain.model.LanScanProbeConfig
 import com.networktoolbox.feature.lanscan.domain.model.LanTcpOutcome
@@ -23,11 +18,11 @@ class AndroidLanHostProbeTest {
     fun `reachability success skips tcp fallback`() = kotlinx.coroutines.test.runTest {
         val checkedPorts = CopyOnWriteArrayList<Int>()
         val probe = AndroidLanHostProbe(
-            pingSessionEngine = FakePingSessionEngine(pingResult(success = true)),
+            echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.SUCCESS, 12) },
             tcpPortChecker = FakeTcpPortChecker(checkedPorts),
         )
 
-        val result = probe.probe("192.168.1.10", LanScanProbeConfig())
+        val result = probe.probe("192.168.1.10", LanScanProbeConfig(targetOnLocalLink = true))
 
         assertEquals(listOf(LanDiscoveryMethod.REACHABILITY), result.evidence.map { it.method })
         assertEquals(0, checkedPorts.size)
@@ -38,14 +33,14 @@ class AndroidLanHostProbeTest {
     fun `reachability failure falls back to tcp 445`() = kotlinx.coroutines.test.runTest {
         val checkedPorts = CopyOnWriteArrayList<Int>()
         val probe = AndroidLanHostProbe(
-            pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+            echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
             tcpPortChecker = FakeTcpPortChecker(
                 checkedPorts = checkedPorts,
                 successful = { port -> port == 445 },
             ),
         )
 
-        val result = probe.probe("192.168.1.10", LanScanProbeConfig())
+        val result = probe.probe("192.168.1.10", LanScanProbeConfig(targetOnLocalLink = true))
 
         assertEquals(listOf(80, 443, 22, 445), checkedPorts)
         assertEquals(LanDiscoveryMethod.TCP, result.evidence.single().method)
@@ -58,14 +53,14 @@ class AndroidLanHostProbeTest {
         kotlinx.coroutines.test.runTest {
             val checkedPorts = CopyOnWriteArrayList<Int>()
             val probe = AndroidLanHostProbe(
-                pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                 tcpPortChecker = FakeTcpPortChecker(
                     checkedPorts = checkedPorts,
                     successful = { port -> port == 9_100 },
                 ),
             )
 
-            val result = probe.probe("192.168.1.20", LanScanProbeConfig())
+            val result = probe.probe("192.168.1.20", LanScanProbeConfig(targetOnLocalLink = true))
 
             assertEquals(listOf(80, 443, 22, 445, 53, 9_100), checkedPorts)
             assertEquals(9_100, result.evidence.single().successfulPort)
@@ -75,14 +70,14 @@ class AndroidLanHostProbeTest {
     fun `tcp fallback stops after the first positive response`() = kotlinx.coroutines.test.runTest {
         val checkedPorts = CopyOnWriteArrayList<Int>()
         val probe = AndroidLanHostProbe(
-            pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+            echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
             tcpPortChecker = FakeTcpPortChecker(
                 checkedPorts = checkedPorts,
                 successful = { port -> port == 22 },
             ),
         )
 
-        probe.probe("192.168.1.11", LanScanProbeConfig())
+        probe.probe("192.168.1.11", LanScanProbeConfig(targetOnLocalLink = true))
 
         assertEquals(listOf(80, 443, 22), checkedPorts)
     }
@@ -92,7 +87,7 @@ class AndroidLanHostProbeTest {
         kotlinx.coroutines.test.runTest {
             val checkedPorts = CopyOnWriteArrayList<Int>()
             val probe = AndroidLanHostProbe(
-                pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                 tcpPortChecker = FakeTcpPortChecker(
                     checkedPorts = checkedPorts,
                     response = { host, port, _ ->
@@ -101,7 +96,7 @@ class AndroidLanHostProbeTest {
                 ),
             )
 
-            val result = probe.probe("192.168.1.12", LanScanProbeConfig())
+            val result = probe.probe("192.168.1.12", LanScanProbeConfig(targetOnLocalLink = true))
 
             assertFalse(result.hasPositiveEvidence)
             assertEquals(listOf(80, 443, 22, 445, 53, 9_100), checkedPorts)
@@ -112,7 +107,7 @@ class AndroidLanHostProbeTest {
         kotlinx.coroutines.test.runTest {
             val checkedPorts = CopyOnWriteArrayList<Int>()
             val probe = AndroidLanHostProbe(
-                pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                 tcpPortChecker = FakeTcpPortChecker(
                     checkedPorts = checkedPorts,
                     response = { host, port, _ ->
@@ -125,7 +120,7 @@ class AndroidLanHostProbeTest {
                 ),
             )
 
-            val result = probe.probe("192.168.1.14", LanScanProbeConfig())
+            val result = probe.probe("192.168.1.14", LanScanProbeConfig(targetOnLocalLink = true))
 
             assertEquals(listOf(80, 443), checkedPorts)
             assertTrue(result.hasPositiveEvidence)
@@ -140,7 +135,7 @@ class AndroidLanHostProbeTest {
             val errors = listOf("Connection refused", "Timeout", "Unreachable", "Unknown error")
             errors.forEach { errorMessage ->
                 val probe = AndroidLanHostProbe(
-                    pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                    echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                     tcpPortChecker = FakeTcpPortChecker(
                         checkedPorts = CopyOnWriteArrayList(),
                         response = { host, port, _ ->
@@ -151,7 +146,7 @@ class AndroidLanHostProbeTest {
 
                 assertFalse(
                     "Failure '$errorMessage' must not discover a host.",
-                    probe.probe("192.168.1.15", LanScanProbeConfig()).hasPositiveEvidence,
+                    probe.probe("192.168.1.15", LanScanProbeConfig(targetOnLocalLink = true)).hasPositiveEvidence,
                 )
             }
         }
@@ -161,7 +156,7 @@ class AndroidLanHostProbeTest {
         kotlinx.coroutines.test.runTest {
             val checkedPorts = CopyOnWriteArrayList<Int>()
             val probe = AndroidLanHostProbe(
-                pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                 tcpPortChecker = FakeTcpPortChecker(
                     checkedPorts = checkedPorts,
                     response = { host, port, _ ->
@@ -174,7 +169,7 @@ class AndroidLanHostProbeTest {
                 ),
             )
 
-            val result = probe.probe("192.168.1.16", LanScanProbeConfig())
+            val result = probe.probe("192.168.1.16", LanScanProbeConfig(targetOnLocalLink = true))
 
             assertEquals(listOf(80, 443, 22), checkedPorts)
             assertEquals(22, result.evidence.single().successfulPort)
@@ -183,7 +178,7 @@ class AndroidLanHostProbeTest {
     @Test
     fun `host probe trace preserves reachability and tcp outcomes`() = kotlinx.coroutines.test.runTest {
         val probe = AndroidLanHostProbe(
-            pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+            echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
             tcpPortChecker = FakeTcpPortChecker(
                 checkedPorts = CopyOnWriteArrayList(),
                 response = { host, port, _ ->
@@ -197,7 +192,7 @@ class AndroidLanHostProbeTest {
             ),
         )
 
-        val trace = probe.probeWithTrace("192.168.1.17", LanScanProbeConfig())
+        val trace = probe.probeWithTrace("192.168.1.17", LanScanProbeConfig(targetOnLocalLink = true))
 
         assertEquals(LanReachabilityOutcome.FAILURE, trace.reachability.outcome)
         assertEquals(
@@ -213,25 +208,27 @@ class AndroidLanHostProbeTest {
     fun `all fallback ports failing produces no discovered evidence`() =
         kotlinx.coroutines.test.runTest {
             val probe = AndroidLanHostProbe(
-                pingSessionEngine = FakePingSessionEngine(pingResult(success = false)),
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.FAILURE) },
                 tcpPortChecker = FakeTcpPortChecker(
                     checkedPorts = CopyOnWriteArrayList(),
                     successful = { false },
                 ),
             )
 
-            val result = probe.probe("192.168.1.13", LanScanProbeConfig())
+            val result = probe.probe("192.168.1.13", LanScanProbeConfig(targetOnLocalLink = true))
 
             assertTrue(result.evidence.isEmpty())
         }
 
-    private class FakePingSessionEngine(
-        private val result: PingSessionResult,
-    ) : PingSessionEngine {
-        override suspend fun run(
-            request: com.networktoolbox.core.network.ping.PingRequest,
-            onProgress: (com.networktoolbox.core.network.ping.PingSessionProgress) -> Unit,
-        ): PingSessionResult = result
+    @Test fun echoMustMatchTypeCodeSequenceAndPayload() {
+        val request = ByteArray(16) { it.toByte() }.apply { this[0] = 8 }
+        val reply = request.copyOf().apply { this[0] = 0; this[1] = 0 }
+        assertTrue(matchesEchoReply(request, reply, reply.size))
+        for (offset in listOf(0, 1, 6, 7, 8, 15)) {
+            val changed = reply.copyOf().apply { this[offset] = (this[offset] + 1).toByte() }
+            assertFalse(matchesEchoReply(request, changed, changed.size))
+        }
+        assertFalse(matchesEchoReply(request, reply, 7))
     }
 
     private class FakeTcpPortChecker(
@@ -250,24 +247,16 @@ class AndroidLanHostProbeTest {
         }
     }
 
-    private fun pingResult(success: Boolean): PingSessionResult = PingSessionResult(
-        target = "192.168.1.10",
-        address = "192.168.1.10",
-        protocol = PingProtocol.IPV4,
-        mode = PingMode.SINGLE,
-        startTime = 0,
-        endTime = 12,
-        sentPackets = 1,
-        receivedPackets = if (success) 1 else 0,
-        lostPackets = if (success) 0 else 1,
-        packetLoss = if (success) 0.0 else 1.0,
-        minLatencyMs = if (success) 12 else null,
-        avgLatencyMs = if (success) 12.0 else null,
-        maxLatencyMs = if (success) 12 else null,
-        jitterMs = null,
-        qualityLevel = PingQualityLevel.UNKNOWN,
-        summary = "",
-        method = if (success) PingMethod.SYSTEM_REACHABILITY else PingMethod.UNAVAILABLE,
-        errorMessage = null,
-    )
+    @Test
+    fun routedDnsInterceptionRemainsAnOpenTraceWithoutDiscoveringADevice() =
+        kotlinx.coroutines.test.runTest {
+            val probe = AndroidLanHostProbe(
+                echo = { _, _ -> LanReachabilityTrace(LanReachabilityOutcome.TIMEOUT) },
+                tcpPortChecker = FakeTcpPortChecker(mutableListOf(), successful = { it == 53 }),
+            )
+            val trace = probe.probeWithTrace("10.0.0.3", LanScanProbeConfig(targetOnLocalLink = false))
+            assertEquals(LanTcpOutcome.OPEN, trace.tcpProbes.last().outcome)
+            assertFalse(trace.discovered)
+            assertTrue(probe.probe("10.0.0.3", LanScanProbeConfig()).evidence.isEmpty())
+        }
 }

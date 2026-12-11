@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
+import java.util.Locale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.networktoolbox.feature.webdiagnostics.R
@@ -16,8 +16,8 @@ enum class WebExportAction { COPY, SAVE_TXT, SAVE_MARKDOWN, SAVE_PDF, SHARE_PDF 
 fun WebExportActions(source:WebExportSource?,busy:Boolean,onAction:(WebExportDocument,WebExportAction)->Unit) {
     if(source?.available!=true) return
     var frozen by remember(source.key) {mutableStateOf<WebExportDocument?>(null)}
-    val chinese=LocalConfiguration.current.locales[0].language=="zh"
-    TextButton(enabled=!busy,onClick={frozen=WebExportMapper.freeze(source,chinese,System.currentTimeMillis())},
+    val language = WebExportLanguage.from(Locale.forLanguageTag(stringResource(R.string.web_export_language_tag)))
+    TextButton(enabled=!busy,onClick={frozen=WebExportMapper.freeze(source,language,System.currentTimeMillis())},
         modifier=Modifier.testTag("web_export_open")) {Text(stringResource(R.string.web_export_open))}
     frozen?.let {doc->
         AlertDialog(onDismissRequest={frozen=null},title={Text(stringResource(R.string.web_export_open))},

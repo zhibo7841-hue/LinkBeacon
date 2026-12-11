@@ -21,7 +21,10 @@ class AndroidNetworkRepository(context: Context) : NetworkRepository {
         val manager = connectivityManager ?: return flowOf(NetworkContext.unknown())
 
         return callbackFlow {
-            trySend(contextReader.readCurrentContext())
+            val updates = DefaultNetworkUpdates<Network, NetworkCapabilities, LinkProperties>(
+                connected = { capabilities, links -> trySend(contextReader.fromCallback(capabilities, links)) },
+                disconnected = { trySend(NetworkContext.noActiveNetwork()) },
+            )
 
             // Existing location grant may expose SSID through the shared current-network
             // source. This does not request permission or start a nearby scan.
@@ -29,34 +32,31 @@ class AndroidNetworkRepository(context: Context) : NetworkRepository {
                 ConnectivityManager.NetworkCallback.FLAG_INCLUDE_LOCATION_INFO,
             ) {
                 override fun onAvailable(network: Network) {
-                    if (manager.activeNetwork == network) trySend(contextReader.readContext(network))
+                    updates.available(network)
                 }
 
                 override fun onCapabilitiesChanged(
                     network: Network,
                     networkCapabilities: NetworkCapabilities,
                 ) {
-                    if (manager.activeNetwork == network) {
-                        trySend(contextReader.readContext(network, networkCapabilities))
-                    }
+                    updates.capabilitiesChanged(network, networkCapabilities)
                 }
 
                 override fun onLinkPropertiesChanged(
                     network: Network,
                     linkProperties: LinkProperties,
                 ) {
-                    if (manager.activeNetwork == network) {
-                        trySend(contextReader.readContext(network, linkProperties = linkProperties))
-                    }
+                    updates.linksChanged(network, linkProperties)
                 }
 
                 override fun onLost(network: Network) {
-                    trySend(contextReader.readCurrentContext())
+                    updates.lost(network)
                 }
             }
 
             try {
                 manager.registerDefaultNetworkCallback(callback)
+                if (manager.activeNetwork == null) updates.initiallyOffline()
             } catch (_: SecurityException) {
                 trySend(NetworkContext.unknown())
                 close()

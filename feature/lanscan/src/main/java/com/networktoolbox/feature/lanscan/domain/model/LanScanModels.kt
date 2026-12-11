@@ -96,6 +96,8 @@ data class LanScanProbeConfig(
     val tcpTimeoutMs: Int = DEFAULT_TCP_TIMEOUT_MS,
     val tcpFallbackPorts: List<Int> = DEFAULT_TCP_FALLBACK_PORTS,
     val maxConcurrency: Int = DEFAULT_MAX_CONCURRENCY,
+    /** Set for this address by the discovery engine using the observed IPv4 prefix. */
+    val targetOnLocalLink: Boolean = false,
 ) {
     init {
         require(reachabilityTimeoutMs > 0) {
@@ -194,6 +196,7 @@ data class LanDevice(
 data class LanHostProbeResult(
     val ipAddress: String,
     val evidence: List<LanDeviceEvidence> = emptyList(),
+    val unconfirmedTcp: LanTcpProbeTrace? = null,
 ) {
     val hasPositiveEvidence: Boolean
         get() = evidence.isNotEmpty()
@@ -279,6 +282,7 @@ data class LanScanSession(
     val errorMessage: String? = null,
     val networkChanged: Boolean = status == LanScanStatus.NETWORK_CHANGED,
     val statistics: LanScanStatistics = LanScanStatistics(),
+    val unconfirmedTcp: Map<String, Int> = emptyMap(),
     /** ViewModel generation for this session; zero is retained for legacy fakes. */
     val sessionId: Long = 0L,
     /** Existing opaque saved-profile scope captured when the session starts. */
