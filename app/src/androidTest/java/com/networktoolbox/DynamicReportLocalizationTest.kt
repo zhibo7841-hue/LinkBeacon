@@ -9,6 +9,8 @@ import android.os.LocaleList
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.core.os.LocaleListCompat
@@ -26,6 +28,8 @@ import com.networktoolbox.feature.report.presentation.ReportLocalizationContext
 import com.networktoolbox.feature.report.presentation.ReportTextFormat
 import com.networktoolbox.feature.report.presentation.ReportUiState
 import com.networktoolbox.feature.report.presentation.ReportStatus
+import com.networktoolbox.feature.dashboard.R as DashboardR
+import com.networktoolbox.feature.report.R as ReportR
 import com.networktoolbox.feature.report.ui.ReportScreen
 import com.networktoolbox.core.common.history.HistoryWriteOutcome
 import com.networktoolbox.core.designsystem.NetworkToolboxTheme
@@ -91,12 +95,12 @@ class DynamicReportLocalizationTest {
         compose.onNodeWithContentDescription("打开菜单").performClick()
         click("检测历史")
         click(record.summary)
-        for (tag in listOf("en", "zh-Hans", "en")) {
+        for (tag in listOf("en", "id", "es", "pt-BR", "zh-Hans", "en")) {
             locale(tag)
             compose.activityRule.scenario.onActivity {
                 assertEquals(83001L, ViewModelProvider(it)[SavedReportViewModel::class.java].uiState.value.id)
             }
-            val expected = if (tag == "en") "No active network available" else "没有可用的活动网络"
+            val expected = when (tag) { "es" -> "Ninguna red activa disponible"; "pt-BR" -> "Nenhuma rede ativa disponível"; "id" -> "Tidak ada jaringan aktif yang tersedia"; "en" -> "No active network available"; else -> "没有可用的活动网络" }
             compose.onAllNodesWithText(expected).onFirst().assertExists()
         }
         click("Export report")
@@ -127,7 +131,7 @@ class DynamicReportLocalizationTest {
         val original = snapshot()
         val stored = AutomaticDiagnosticHistorySnapshotSerializer.toHistoryRecord(original).copy(id = 130001)
         history.records.value = listOf(stored)
-        for (tag in listOf("en", "zh-Hans")) {
+        for (tag in listOf("en", "id", "es", "pt-BR", "zh-Hans")) {
             locale(tag)
             val captured = mutableListOf<Triple<String, ReportTextFormat, String>>()
             compose.activity.setContent {
@@ -139,9 +143,15 @@ class DynamicReportLocalizationTest {
                         onShareText = { text, format, file -> captured += Triple(text, format, file) })
                 }
             }
-            val export = if (tag == "en") "Export report" else "导出报告"
-            for (action in if (tag == "en") listOf("Save TXT", "Share TXT", "Save Markdown (.md)", "Share Markdown (.md)")
-                else listOf("保存 TXT", "分享 TXT", "保存 Markdown (.md)", "分享 Markdown (.md)")) {
+            val resources = compose.activity.resources
+            val export = resources.getString(com.networktoolbox.feature.report.R.string.report_export)
+            val actions = listOf(
+                com.networktoolbox.feature.report.R.string.report_save_txt,
+                com.networktoolbox.feature.report.R.string.report_share_txt,
+                com.networktoolbox.feature.report.R.string.report_save_markdown,
+                com.networktoolbox.feature.report.R.string.report_share_markdown,
+            )
+            for (action in actions.map { resources.getString(it) }) {
                 click(export)
                 click(action)
             }
@@ -153,7 +163,18 @@ class DynamicReportLocalizationTest {
                 assertTrue(text.contains("192.168.1.20"))
                 assertTrue(text.contains("2001:db8::53"))
                 assertEquals(text, text.toByteArray(Charsets.UTF_8).toString(Charsets.UTF_8))
-                assertTrue(text.contains(if (tag == "en") "No active network available" else "没有可用的活动网络"))
+                val expected = when (tag) {
+                    "en" -> "No active network available"
+                    "es" -> "Ninguna red activa disponible"
+                    "pt-BR" -> "Nenhuma rede ativa disponível"
+                    "id" -> "Tidak ada jaringan aktif yang tersedia"
+                    else -> "没有可用的活动网络"
+                }
+                assertTrue(text.contains(expected))
+                if (tag in setOf("id", "es", "pt-BR")) {
+                    val directory = File(compose.activity.filesDir, "task211/$tag").apply { mkdirs() }
+                    File(directory, "diagnosis.${format.extension}").writeText(text)
+                }
             }
         }
         assertEquals(listOf(stored), history.records.value)
@@ -197,6 +218,81 @@ class DynamicReportLocalizationTest {
             first.delete(); first.parentFile?.delete()
             second.delete(); second.parentFile?.delete()
         }
+    }
+
+    private fun assertFullText(value: String) {
+        val node = compose.onAllNodesWithText(value, useUnmergedTree = true).onFirst()
+        node.performScrollTo().assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        val layout = layouts.single()
+        // Compare painted lines with the Text node. The paragraph constraint can
+        // be wider than its contents even when every character is visible.
+        val bounds = node.getUnclippedBoundsInRoot()
+        val density = node.fetchSemanticsNode().layoutInfo.density.density
+        val width = (bounds.right - bounds.left).value * density
+        val height = (bounds.bottom - bounds.top).value * density
+        for (line in 0 until layout.lineCount) {
+            assertTrue("$value: horizontal clipping on line $line",
+                layout.getLineLeft(line) >= -0.5f && layout.getLineRight(line) <= width + 0.5f)
+            assertTrue("$value: vertical clipping on line $line", layout.getLineBottom(line) <= height + 0.5f)
+        }
+        assertFalse(value, (0 until layout.lineCount).any(layout::isLineEllipsized))
+        assertEquals(value, value.length, layout.getLineEnd(layout.lineCount - 1))
+    }
+
+    @Test fun recentConclusionsFitAcrossFiveLanguages() {
+        val base = snapshot()
+        val diagnosis = requireNotNull(base.analysis.diagnosis)
+        val titles = mapOf(
+            "diagnosis_normal_title" to ReportR.string.diagnosis_normal_title,
+            "diagnosis_no_network_title" to ReportR.string.diagnosis_no_network_title,
+            "diagnosis_network_changed_title" to ReportR.string.diagnosis_network_changed_title,
+            "diagnosis_incomplete_title" to ReportR.string.diagnosis_incomplete_title,
+            "diagnosis_limited_title" to ReportR.string.diagnosis_limited_title,
+            "diagnosis_attention_title" to ReportR.string.diagnosis_attention_title,
+            "diagnosis_unknown_title" to ReportR.string.diagnosis_unknown_title,
+        )
+        for (tag in listOf("en", "zh-Hans", "id", "es", "pt-BR")) {
+            locale(tag)
+            for ((key, id) in titles) {
+                val sample = diagnosis.copy(messages = diagnosis.messages +
+                    ("title" to DiagnosticText(key, diagnosis.title)))
+                val result = base.copy(analysis = base.analysis.copy(diagnosis = sample))
+                history.records.value = listOf(AutomaticDiagnosticHistorySnapshotSerializer.toHistoryRecord(result))
+                val expected = compose.activity.getString(id)
+                compose.waitUntil(5_000) {
+                    compose.onAllNodesWithText(expected, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+                }
+                assertFullText(expected)
+            }
+        }
+        assertEquals(0, fixture.diagnosticStarts)
+        assertEquals(0, history.writes)
+    }
+
+    @Test fun affectedToolDescriptionsAndBrazilianScanActionsFit() {
+        val cases = mapOf(
+            "id" to listOf(DashboardR.string.home_ping_help),
+            "es" to listOf(DashboardR.string.home_tcp_help, DashboardR.string.home_port_scan_help,
+                DashboardR.string.home_tls_check_help, DashboardR.string.home_diagnosis_help,
+                DashboardR.string.home_website_diagnostics_help),
+            "pt-BR" to listOf(DashboardR.string.home_port_scan_help, DashboardR.string.home_tls_check_help),
+        )
+        locale("id")
+        click(compose.activity.getString(R.string.shell_tools))
+        for ((tag, descriptions) in cases) {
+            locale(tag)
+            descriptions.forEach { assertFullText(compose.activity.getString(it)) }
+        }
+        click(compose.activity.getString(DashboardR.string.home_lan))
+        assertFullText("Nenhuma varredura nesta rede")
+        assertFullText("Iniciar varredura")
+        click(compose.activity.getString(R.string.shell_devices))
+        assertFullText("Nenhuma varredura nesta rede")
+        assertFullText("Iniciar varredura")
+        assertEquals(0, fixture.scanStarts)
+        assertEquals(0, history.writes)
     }
 
     @Test fun recentDiagnosisUsesLocalizedStableTypeWithoutRewritingStoredRecord() {
@@ -247,6 +343,24 @@ class DynamicReportLocalizationTest {
         }
         compose.onNodeWithText("LAN Scanner").assertDoesNotExist()
         compose.onNodeWithText("发现 10 台设备 · 18.9 秒").assertExists()
+        for ((tag, expected) in mapOf(
+            "id" to "10 perangkat ditemukan · 18,9 dtk",
+            "es" to "10 dispositivos encontrados · 18,9 s",
+            "es-MX" to "10 dispositivos encontrados · 18.9 s",
+            "pt-BR" to "10 dispositivos encontrados · 18,9 s",
+        )) {
+            locale(tag)
+            assertFullText(expected)
+        }
+        locale("")
+        val systemLocale = android.content.res.Resources.getSystem().configuration.locales[0]
+        val systemLabels = compose.activity.createConfigurationContext(
+            Configuration(compose.activity.resources.configuration).apply { setLocale(systemLocale) }
+        )
+        val systemSummary = systemLabels.getString(
+            com.networktoolbox.feature.history.R.string.history_dynamic_lan_duration, 10, 18.9,
+        )
+        assertFullText(systemSummary)
         assertEquals(listOf(record), history.records.value)
         assertEquals(0, history.writes)
         assertEquals(0, fixture.diagnosticStarts)
@@ -266,7 +380,8 @@ class DynamicReportLocalizationTest {
                 messages = emptyMap())
         }))
         val variants = listOf(
-            Triple("chinese", "zh-Hans", base), Triple("english", "en", base),
+            Triple("spanish", "es", base), Triple("brazilian", "pt-BR", base),
+            Triple("indonesian", "id", base), Triple("chinese", "zh-Hans", base), Triple("english", "en", base),
             Triple("english-chinese-name", "en", legacy("Device: 主力机")),
             Triple("long-english", "en", long),
             Triple("legacy-mixed", "en", legacy("旧中文记录：CONNECTION_REFUSED，不等于互联网故障。")),
@@ -288,6 +403,9 @@ class DynamicReportLocalizationTest {
             File(directory, "$name.txt").writeText(text)
             locale(if (tag == "en") "zh-Hans" else "en")
             assertEquals(text, invokeObject("DiagnosticReportTextFormatter", "formatReport", presentation, frozen))
+            if (name == "spanish") assertTrue(text.contains("Ninguna red activa disponible"))
+            if (name == "brazilian") assertTrue(text.contains("Nenhuma rede ativa disponível"))
+            if (name == "indonesian") assertTrue(text.contains("Tidak ada jaringan aktif yang tersedia"))
             if (name == "english-chinese-name") assertTrue(text.contains("主力机"))
             if (name == "legacy-mixed") assertTrue(text.contains("旧中文记录：CONNECTION_REFUSED"))
         }

@@ -359,10 +359,8 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideLanHostProbe(
-        pingSessionEngine: PingSessionEngine,
         tcpPortChecker: TcpPortChecker,
     ): LanHostProbe = AndroidLanHostProbe(
-        pingSessionEngine = pingSessionEngine,
         tcpPortChecker = tcpPortChecker,
     )
 

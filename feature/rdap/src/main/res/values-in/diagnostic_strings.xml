@@ -1,0 +1,17 @@
+<resources>
+    <string name="rdap_dns_policy_summary">Layanan diresolusi ke alamat yang tidak diizinkan. Kueri dihentikan.</string>
+    <string name="rdap_exchanges">Pertukaran HTTP (header permintaan telah ditulis)</string>
+    <string name="rdap_reason">Kode alasan teknis</string>
+    <string name="rdap_address_class">Kategori alamat hasil resolusi</string>
+    <string name="rdap_public_ipv4">IPv4 publik</string>
+    <string name="rdap_public_ipv6">IPv6 publik</string>
+    <string name="rdap_private_address">Alamat privat</string>
+    <string name="rdap_loopback">Alamat loopback</string>
+    <string name="rdap_link_local">Alamat link-local</string>
+    <string name="rdap_cgnat">Ruang alamat bersama (CGNAT)</string>
+    <string name="rdap_documentation">Alamat dokumentasi</string>
+    <string name="rdap_benchmark">Alamat tolok ukur (198.18.0.0/15). Tidak diizinkan sebagai tujuan layanan publik</string>
+    <string name="rdap_multicast">Alamat multicast</string>
+    <string name="rdap_unspecified">Jaringan nol / tidak ditentukan</string>
+    <string name="rdap_reserved">Alamat penggunaan khusus yang dicadangkan atau tidak didukung</string>
+</resources>

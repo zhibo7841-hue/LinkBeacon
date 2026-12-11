@@ -26,7 +26,7 @@ class DashboardViewModel @Inject constructor(
         .map(::DashboardUiState)
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000),
+            started = SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
             initialValue = DashboardUiState(),
         )
 

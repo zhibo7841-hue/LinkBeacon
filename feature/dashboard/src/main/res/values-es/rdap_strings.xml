@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_rdap">RDAP / WHOIS</string>
+    <string name="home_rdap_help">Registro de dominios e IP</string>
+    <string name="home_page_title">Inicio</string>
+</resources>

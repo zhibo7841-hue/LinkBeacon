@@ -1,10 +1,5 @@
 package com.networktoolbox.feature.lanscan.data
 
-import com.networktoolbox.core.network.ping.PingMode
-import com.networktoolbox.core.network.ping.PingProtocol
-import com.networktoolbox.core.network.ping.PingRequest
-import com.networktoolbox.core.network.ping.PingSessionResult
-import com.networktoolbox.core.network.ping.PingSessionEngine
 import com.networktoolbox.core.network.tcp.TcpPortChecker
 import com.networktoolbox.core.network.tcp.TcpProbeResult
 import com.networktoolbox.feature.lanscan.domain.LanHostProbe
@@ -22,14 +17,14 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
 /**
- * Adapts the existing Ping and TCP contracts for one IPv4 LAN host.
+ * Collects echo replies and TCP evidence for one IPv4 LAN host.
  *
  * A failed reachability attempt is deliberately not treated as an offline
  * result. The limited TCP fallback can still provide positive evidence.
  */
 class AndroidLanHostProbe(
-    private val pingSessionEngine: PingSessionEngine,
     private val tcpPortChecker: TcpPortChecker,
+    private val echo: suspend (String, Int) -> LanReachabilityTrace = ::probeLanEcho,
 ) : LanHostProbe, LanHostProbeTraceProvider {
     override suspend fun probe(
         ipAddress: String,
@@ -41,17 +36,7 @@ class AndroidLanHostProbe(
         config: LanScanProbeConfig,
     ): LanHostProbeTrace {
         currentCoroutineContext().ensureActive()
-        val reachability = pingSessionEngine.run(
-            request = PingRequest(
-                target = ipAddress,
-                protocol = PingProtocol.IPV4,
-                mode = PingMode.SINGLE,
-                count = 1,
-                intervalMs = 0,
-                timeoutMs = config.reachabilityTimeoutMs,
-            ),
-        )
-        val reachabilityTrace = reachability.toLanTrace()
+        val reachabilityTrace = echo(ipAddress, config.reachabilityTimeoutMs)
         if (reachabilityTrace.outcome == LanReachabilityOutcome.SUCCESS) {
             return LanHostProbeTrace(
                 ipAddress = ipAddress,
@@ -72,6 +57,9 @@ class AndroidLanHostProbe(
             val tcpTrace = tcpResult.toLanTrace()
             tcpProbes += tcpTrace
             if (tcpResult.success) {
+                // A routed TCP handshake can terminate at a transparent proxy (observed on DNS).
+                // Preserve the OPEN observation in the trace without asserting a remote device.
+                if (!config.targetOnLocalLink) break
                 return LanHostProbeTrace(
                     ipAddress = ipAddress,
                     reachability = reachabilityTrace,
@@ -114,24 +102,10 @@ private fun LanHostProbeTrace.toProbeResult(): LanHostProbeResult {
         LanDiscoveryMethod.GATEWAY_CONTEXT,
         -> emptyList()
     }
-    return LanHostProbeResult(ipAddress = ipAddress, evidence = evidence)
-}
-
-private fun PingSessionResult.toLanTrace(): LanReachabilityTrace {
-    if (receivedPackets > 0) {
-        return LanReachabilityTrace(
-            outcome = LanReachabilityOutcome.SUCCESS,
-            latencyMs = avgLatencyMs?.roundToLongOrNull(),
-        )
-    }
-    val message = errorMessage?.takeIf(String::isNotBlank)
-    return LanReachabilityTrace(
-        outcome = if (message.containsIgnoreCase("timeout")) {
-            LanReachabilityOutcome.TIMEOUT
-        } else {
-            LanReachabilityOutcome.FAILURE
-        },
-        errorMessage = message,
+    return LanHostProbeResult(
+        ipAddress = ipAddress,
+        evidence = evidence,
+        unconfirmedTcp = tcpProbes.lastOrNull { !discovered && it.outcome == LanTcpOutcome.OPEN },
     )
 }
 
@@ -150,7 +124,3 @@ private fun TcpProbeResult.toLanTrace(): LanTcpProbeTrace = LanTcpProbeTrace(
 
 private fun String?.containsIgnoreCase(value: String): Boolean =
     this?.contains(value, ignoreCase = true) == true
-
-private fun Double?.roundToLongOrNull(): Long? = this?.let { value ->
-    if (value.isFinite() && value >= 0.0) value.toLong() else null
-}

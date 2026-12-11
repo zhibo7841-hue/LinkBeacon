@@ -172,6 +172,23 @@ Approved scope is unchanged: dedicated ESP enhancements remain deferred under
 Task 192, Stage C is not included, and no v0.11.0 development is authorized.
 
 
+### v0.10.1 maintenance scope (Tasks 209–211, 2026-12-11)
+
+Task 209 approved two maintenance changes: correct false
+discoveries in routed custom IPv4 ranges and add Bahasa Indonesia throughout
+the app, including history presentation and locally generated reports. Both
+are implemented in the independent QA build for maintainer acceptance.
+
+Task 211 adds neutral Spanish (`es`) and Brazilian Portuguese (`pt-BR`).
+Users can follow the system language or select Simplified Chinese, English,
+Bahasa Indonesia, Español or Português (Brasil). This covers the tools,
+structured history and local TXT, Markdown and PDF reports.
+
+Task 212 freezes the maintenance scope for local release-candidate acceptance: version 0.10.1 (code 13), minSdk 31, targetSdk 36. Maintainer acceptance and channel publication are pending.
+
+The published baseline is v0.10.0 (version code 12). Internet speed testing,
+MTU, MTR, DNS Benchmark and IPv6 subnet calculation remain candidates.
+
 ### V0.1
 
 The initial scope is frozen around a focused local diagnostic workflow:

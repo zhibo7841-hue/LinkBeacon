@@ -1,0 +1,14 @@
+<resources>
+    <plurals name="lan_address_count">
+        <item quantity="one">%1$d alamat</item>
+        <item quantity="other">%1$d alamat</item>
+    </plurals>
+    <plurals name="lan_scannable_count">
+        <item quantity="one">%1$d alamat dapat dipindai</item>
+        <item quantity="other">%1$d alamat dapat dipindai</item>
+    </plurals>
+    <plurals name="lan_discovered_count">
+        <item quantity="one">Ditemukan %1$d perangkat</item>
+        <item quantity="other">Ditemukan %1$d perangkat</item>
+    </plurals>
+</resources>

@@ -13,4 +13,5 @@
     <string name="web_export_failed">无法导出结果，原检测结果不受影响。</string>
     <string name="web_export_expired">待处理导出已过期，请重新选择导出结果。</string>
     <string name="web_export_no_app">没有可用于分享的应用。</string>
+    <string name="web_export_language_tag">zh-Hans</string>
 </resources>

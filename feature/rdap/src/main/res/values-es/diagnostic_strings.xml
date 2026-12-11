@@ -1,0 +1,17 @@
+<resources>
+    <string name="rdap_dns_policy_summary">El servicio se resolvió a una dirección no permitida. Se detuvo la consulta.</string>
+    <string name="rdap_exchanges">Intercambios HTTP (cabeceras de solicitud enviadas)</string>
+    <string name="rdap_reason">Código técnico del motivo</string>
+    <string name="rdap_address_class">Categorías de direcciones resueltas</string>
+    <string name="rdap_public_ipv4">IPv4 pública</string>
+    <string name="rdap_public_ipv6">IPv6 pública</string>
+    <string name="rdap_private_address">Dirección privada</string>
+    <string name="rdap_loopback">Dirección de bucle local</string>
+    <string name="rdap_link_local">Dirección de enlace local</string>
+    <string name="rdap_cgnat">Espacio de direcciones compartido (CGNAT)</string>
+    <string name="rdap_documentation">Dirección de documentación</string>
+    <string name="rdap_benchmark">Dirección de pruebas de rendimiento (198.18.0.0/15). No se admite como destino de un servicio público.</string>
+    <string name="rdap_multicast">Dirección multidifusión</string>
+    <string name="rdap_unspecified">Red sin especificar / cero</string>
+    <string name="rdap_reserved">Dirección reservada o de uso especial no compatible</string>
+</resources>

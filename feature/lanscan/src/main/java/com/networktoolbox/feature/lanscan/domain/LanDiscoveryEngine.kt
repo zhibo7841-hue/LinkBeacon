@@ -1,5 +1,6 @@
 package com.networktoolbox.feature.lanscan.domain
 
+import com.networktoolbox.core.common.ipv4.IPv4Address
 import com.networktoolbox.core.network.model.NetworkContext
 import com.networktoolbox.feature.lanscan.domain.model.LanDevice
 import com.networktoolbox.feature.lanscan.domain.model.LanDeviceEvidence
@@ -109,6 +110,7 @@ class DefaultLanDiscoveryEngine(
         var knownGatewayCount = 0
         var reachabilityDiscoveredCount = 0
         var tcpDiscoveredCount = 0
+        val unconfirmedTcp = mutableMapOf<String, Int>()
         var notDiscoveredCount = 0
 
         fun statistics(): LanScanStatistics = LanScanStatistics(
@@ -149,6 +151,7 @@ class DefaultLanDiscoveryEngine(
                     }
                 } ?: run {
                     notDiscoveredCount += 1
+                    outcome.unconfirmedTcp?.let { (ip, port) -> unconfirmedTcp[ip] = port }
                 }
                 onUpdate(currentUpdate(LanScanStatus.SCANNING, outcome.device))
             }
@@ -201,6 +204,7 @@ class DefaultLanDiscoveryEngine(
                 startedAt = startedAt,
                 finishedAt = finishedAt,
                 statistics = statistics(),
+                unconfirmedTcp = unconfirmedTcp.toMap(),
                 sessionId = sessionId,
             )
             onUpdate(session.toUpdate())
@@ -218,6 +222,7 @@ class DefaultLanDiscoveryEngine(
                 finishedAt = finishedAt,
                 errorMessage = "The active network changed during the scan.",
                 statistics = statistics(),
+                unconfirmedTcp = unconfirmedTcp.toMap(),
                 sessionId = sessionId,
             )
             onUpdate(session.toUpdate())
@@ -235,6 +240,7 @@ class DefaultLanDiscoveryEngine(
                 finishedAt = finishedAt,
                 errorMessage = "The scan was cancelled.",
                 statistics = statistics(),
+                unconfirmedTcp = unconfirmedTcp.toMap(),
                 sessionId = sessionId,
             )
             onUpdate(session.toUpdate())
@@ -252,6 +258,7 @@ class DefaultLanDiscoveryEngine(
                 finishedAt = finishedAt,
                 errorMessage = "The scan was cancelled.",
                 statistics = statistics(),
+                unconfirmedTcp = unconfirmedTcp.toMap(),
                 sessionId = sessionId,
             )
             onUpdate(session.toUpdate())
@@ -269,6 +276,7 @@ class DefaultLanDiscoveryEngine(
                 finishedAt = finishedAt,
                 errorMessage = error.message ?: "LAN scan failed.",
                 statistics = statistics(),
+                unconfirmedTcp = unconfirmedTcp.toMap(),
                 sessionId = sessionId,
             )
             onUpdate(session.toUpdate())
@@ -301,8 +309,16 @@ class DefaultLanDiscoveryEngine(
             )
         }
 
-        val probeResult = hostProbe.probe(ipAddress, config)
-        if (!probeResult.hasPositiveEvidence) return HostOutcome(device = null)
+        val local = IPv4Address.parse(context.ipv4Address.orEmpty())
+        val target = IPv4Address.parse(ipAddress)
+        val prefix = context.ipv4PrefixLength
+        val onLink = local != null && target != null && prefix != null && prefix in 1..32 &&
+            ((local.value xor target.value) ushr (32 - prefix)) == 0L
+        val probeResult = hostProbe.probe(ipAddress, config.copy(targetOnLocalLink = onLink))
+        if (!probeResult.hasPositiveEvidence) return HostOutcome(
+            device = null,
+            unconfirmedTcp = probeResult.unconfirmedTcp?.let { ipAddress to it.port },
+        )
         val evidence = probeResult.evidence
         return HostOutcome(
             device = LanDevice(
@@ -352,7 +368,7 @@ class DefaultLanDiscoveryEngine(
         sessionId = sessionId,
     )
 
-    private data class HostOutcome(val device: LanDevice?)
+    private data class HostOutcome(val device: LanDevice?, val unconfirmedTcp: Pair<String, Int>? = null)
 
     private class NetworkChangedSignal : Exception(
         "The active network changed during the scan.",

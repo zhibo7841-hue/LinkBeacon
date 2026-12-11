@@ -44,7 +44,7 @@ class HistoryDynamicLocalizationTest {
         val record = record(HistoryType.LAN_SCAN, "{\"discoveredCount\":8,\"durationMs\":19100}")
         val result = record.structuredHistorySummary()
         assertEquals(R.string.history_dynamic_lan_duration, result.resource)
-        assertEquals(listOf(8, "19.1"), result.arguments)
+        assertEquals(listOf(8, 19.1), result.arguments)
         assertEquals(17L, record.id)
         assertEquals(1234L, record.timestamp)
     }

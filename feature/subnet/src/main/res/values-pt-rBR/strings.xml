@@ -1,0 +1,14 @@
+<resources>
+    <string name="subnet_title">Sub-rede IPv4</string>
+    <string name="subnet_input">Entrada</string>
+    <string name="subnet_address">Endereço IPv4/CIDR</string>
+    <string name="subnet_calculate">Calcular</string>
+    <string name="subnet_result">Resultado do cálculo</string>
+    <string name="subnet_completed">Concluído</string>
+    <string name="subnet_mask">Máscara de sub-rede</string>
+    <string name="subnet_network">Endereço de rede</string>
+    <string name="subnet_broadcast">Endereço de broadcast</string>
+    <string name="subnet_range">Faixa de hosts utilizáveis</string>
+    <string name="subnet_hosts">Hosts utilizáveis</string>
+    <string name="subnet_invalid">Digite um endereço IPv4 e um prefixo CIDR válidos.</string>
+</resources>

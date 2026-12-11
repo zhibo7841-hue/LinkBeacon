@@ -26,6 +26,8 @@ remains `com.networktoolbox` to preserve upgrade continuity.
 - Google Play publication is maintainer-confirmed; no exact publication date
   is asserted here.
 
+**v0.10.1 release candidate · awaiting final acceptance.** This maintenance update improves routed LAN discovery and network-state refresh, adds Indonesian, Spanish and Brazilian Portuguese, and improves localized text and number formatting.
+
 ### v0.10.0 — Clearer Network Insights
 
 Improved Home/Tools layouts, LAN discovery and evidence-based identification,

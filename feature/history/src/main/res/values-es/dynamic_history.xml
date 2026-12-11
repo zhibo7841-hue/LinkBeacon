@@ -1,0 +1,24 @@
+<resources>
+    <string name="history_dynamic_average">%1$s ms de media</string>
+    <string name="history_dynamic_loss">%1$s%% de pérdida de paquetes</string>
+    <string name="history_dynamic_records">%1$s: %2$d registros</string>
+    <string name="history_dynamic_ping_excellent">La conexión fue estable, sin pérdida significativa de paquetes.</string>
+    <string name="history_dynamic_ping_variable">Se pudo acceder al destino, con cierta latencia o variación.</string>
+    <string name="history_dynamic_ping_poor">Se observó una latencia o pérdida de paquetes significativa.</string>
+    <string name="history_dynamic_dns_success">La resolución DNS se completó correctamente.</string>
+    <string name="history_dynamic_dns_no_records">La consulta terminó sin devolver los registros solicitados.</string>
+    <string name="history_dynamic_dns_nxdomain">El DNS indica que el nombre consultado no existe (NXDOMAIN).</string>
+    <string name="history_dynamic_dns_partial">Algunas consultas DNS tuvieron éxito y otras encontraron errores.</string>
+    <string name="history_dynamic_dns_timeout">Se agotó el tiempo de la consulta DNS.</string>
+    <string name="history_dynamic_dns_network_error">Se produjo un error de red en la consulta DNS.</string>
+    <string name="history_dynamic_dns_invalid_response">No se pudo interpretar de forma fiable la respuesta DNS.</string>
+    <string name="history_dynamic_tcp_connected">Conexión TCP establecida.</string>
+    <string name="history_dynamic_tcp_refused">Conexión rechazada (CONNECTION_REFUSED).</string>
+    <string name="history_dynamic_tcp_timeout">Se agotó el tiempo de la conexión TCP.</string>
+    <string name="history_dynamic_tcp_unreachable">Se indicó que no hay ruta al destino o que la red es inaccesible.</string>
+    <string name="history_dynamic_lan_duration">%1$d dispositivos encontrados · %2$.1f s</string>
+    <string name="history_dynamic_lan_count">%1$d dispositivos encontrados</string>
+    <string name="history_dynamic_dns_invalid_query">Los datos de la consulta DNS no eran válidos.</string>
+    <string name="history_dynamic_dns_failed">La consulta DNS no se completó correctamente.</string>
+    <string name="history_dynamic_tcp_internal_error">Error interno en la comprobación TCP.</string>
+</resources>

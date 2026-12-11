@@ -88,4 +88,7 @@
     <string name="lan_scan_first_for_identity">请先进行局域网扫描，再根据本次观察到的身份信息筛选设备。</string>
     <string name="lan_identity_filter_basis">仅依据本次扫描观察到的角色和身份信息，不依据手动保存的名称。网络名称不代表厂商或型号已确认；身份未知不表示设备故障。</string>
     <string name="lan_no_identity_filter_match">本次观察结果中没有符合当前身份筛选条件的设备。</string>
+    <string name="lan_unconfirmed_tcp">未确认归属的 TCP 响应（%1$d）</string>
+    <string name="lan_unconfirmed_tcp_help">到这些地址的路径上有 TCP 连接成功，但可能由网关或代理应答。这些地址未计入已发现设备。</string>
+    <string name="lan_hide_details">收起详情</string>
 </resources>

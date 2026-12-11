@@ -12,4 +12,7 @@
     <string name="language_english">English</string>
     <string name="settings_back">Back</string>
     <string name="settings_cancel">Cancel</string>
+    <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_brazilian_portuguese" translatable="false">Português (Brasil)</string>
 </resources>

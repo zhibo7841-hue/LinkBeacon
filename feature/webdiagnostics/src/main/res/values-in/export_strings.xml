@@ -1,0 +1,16 @@
+<resources>
+    <string name="web_export_open">Ekspor hasil</string>
+    <string name="web_export_notice">Ekspor salinan lokal yang telah disamarkan. Target publik dan pengamatan tetap terlihat. Periksa sebelum berbagi.</string>
+    <string name="web_export_copy">Salin hasil</string>
+    <string name="web_export_txt">Simpan TXT</string>
+    <string name="web_export_markdown">Simpan Markdown (.md)</string>
+    <string name="web_export_pdf">Simpan PDF</string>
+    <string name="web_export_share">Bagikan PDF</string>
+    <string name="web_export_close">Tutup</string>
+    <string name="web_export_saved">Hasil disimpan</string>
+    <string name="web_export_copied">Hasil disalin</string>
+    <string name="web_export_failed">Hasil tidak dapat diekspor. Hasil asli tetap tersedia.</string>
+    <string name="web_export_expired">Permintaan ekspor kedaluwarsa. Pilih Ekspor hasil lagi.</string>
+    <string name="web_export_no_app">Tidak ada aplikasi yang kompatibel untuk berbagi.</string>
+    <string name="web_export_language_tag">id</string>
+</resources>

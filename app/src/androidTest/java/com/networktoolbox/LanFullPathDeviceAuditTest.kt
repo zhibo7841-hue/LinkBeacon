@@ -13,7 +13,6 @@ import com.networktoolbox.core.common.history.HistoryRecorder
 import com.networktoolbox.core.database.*
 import com.networktoolbox.core.designsystem.NetworkToolboxTheme
 import com.networktoolbox.core.network.data.*
-import com.networktoolbox.core.network.ping.DefaultPingSessionEngine
 import com.networktoolbox.feature.lanscan.data.*
 import com.networktoolbox.feature.lanscan.domain.*
 import com.networktoolbox.feature.lanscan.domain.model.*
@@ -64,7 +63,7 @@ class LanFullPathDeviceAuditTest {
         assertTrue(history.getHistory().isEmpty())
         assertTrue(profiles.observeProfiles().first().isEmpty())
         val recorder = RoomHistoryRecorder(history)
-        val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(DefaultPingSessionEngine(AndroidPingSessionProbe()),AndroidTcpPortChecker(AndroidTcpConnector())))
+        val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(AndroidTcpPortChecker(AndroidTcpConnector())))
         val discovered = ConcurrentHashMap.newKeySet<String>()
         val measuredEngine = object: LanDiscoveryEngine {
             override suspend fun scan(request: LanScanRequest,currentNetworkContext:suspend()->com.networktoolbox.core.network.model.NetworkContext,onUpdate:(LanScanUpdate)->Unit):LanScanSession {

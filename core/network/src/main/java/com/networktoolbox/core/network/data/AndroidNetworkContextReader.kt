@@ -26,35 +26,37 @@ internal class AndroidNetworkContextReader(context: Context) {
 
     private val wifiManager = context.getSystemService(WifiManager::class.java)
 
-    fun readCurrentContext(): NetworkContext = connectivityManager?.let { manager ->
-        readContext(manager.activeNetwork)
-    } ?: NetworkContext.unknown()
-
-    fun readContext(
-        network: Network?,
-        networkCapabilities: NetworkCapabilities? = null,
-        linkProperties: LinkProperties? = null,
-    ): NetworkContext {
+    /** One-shot reads used by network leases and binding, outside framework callbacks. */
+    fun readContext(network: Network, networkCapabilities: NetworkCapabilities? = null): NetworkContext {
         val manager = connectivityManager ?: return NetworkContext.unknown()
-        if (network == null) return NetworkContext.noActiveNetwork()
-
         return try {
             val capabilities = networkCapabilities ?: manager.getNetworkCapabilities(network)
-            val properties = linkProperties ?: manager.getLinkProperties(network)
+            val properties = manager.getLinkProperties(network)
+            val ipv4 = properties?.findAddress(isIpv4 = true)
+            @Suppress("DEPRECATION")
+            val fallback = if (ipv4 != null && connectionType(capabilities) == ConnectionType.WIFI &&
+                manager.activeNetwork == network
+            ) wifiManager?.connectionInfo?.takeIf { ipv4 == it.ipAddress.toIpv4Address() } else null
+            mapContext(capabilities, properties, fallback)
+        } catch (_: RuntimeException) {
+            NetworkContext.unknown()
+        }
+    }
+
+    /** Both arguments belong to the same callback Network. Never query current or legacy Wi-Fi here. */
+    fun fromCallback(capabilities: NetworkCapabilities, properties: LinkProperties): NetworkContext =
+        mapContext(capabilities, properties, null)
+
+    private fun mapContext(
+        capabilities: NetworkCapabilities?,
+        properties: LinkProperties?,
+        fallbackWifiInfo: WifiInfo?,
+    ): NetworkContext {
+        return try {
             val type = connectionType(capabilities)
             val callbackWifiInfo = capabilities?.transportInfo as? WifiInfo
-            // Some Android 12 devices redact the synchronous capabilities read even
-            // after a location grant. A legacy connected-Wi-Fi fact is usable only
-            // when its IPv4 address matches this active Network's LinkProperties;
-            // otherwise it could be a stale SSID from the preceding connection.
-            @Suppress("DEPRECATION")
-            val connectedWifiInfo = if (type == ConnectionType.WIFI &&
-                manager.activeNetwork == network
-            ) wifiManager?.connectionInfo?.takeIf { info ->
-                properties?.findAddress(isIpv4 = true) == info.ipAddress.toIpv4Address()
-            } else null
             val wifiInfo = callbackWifiInfo?.takeIf { WifiIdentity.ssid(it.ssid) != null }
-                ?: connectedWifiInfo ?: callbackWifiInfo
+                ?: fallbackWifiInfo ?: callbackWifiInfo
             val proxy = properties?.httpProxy
 
             NetworkContextMapper.map(

@@ -18,7 +18,7 @@ internal enum class WebExportDelivery { COPY, SAVE, SHARE }
 internal enum class WebExportPhase { PREPARING, READY, PICKER, WRITING, EXPIRED, FAILED }
 internal enum class WebExportOutcome { SAVED, CANCELLED, FAILED, EXPIRED, IGNORED }
 internal data class WebExportRequest(val id:String,val format:WebExportFormat,val delivery:WebExportDelivery,
-    val phase:WebExportPhase,val fileName:String,val chinese:Boolean)
+    val phase:WebExportPhase,val fileName:String)
 
 /** Owns only a frozen export; has no check/analyzer/history dependency or retained Activity. */
 @HiltViewModel
@@ -38,15 +38,15 @@ internal class WebExportViewModel internal constructor(private val saved:SavedSt
         val format=WebExportFormat.entries.firstOrNull {it.name==saved.get<String>("webExportFormat")} ?: return null
         return WebExportRequest(id,format,WebExportDelivery.SAVE,
             if(saved.get<Boolean>("webExportLaunched")==true) WebExportPhase.PICKER else WebExportPhase.EXPIRED,
-            "LinkBeacon-Web-$id.${format.extension}",saved["webExportChinese"] ?: false)
+            "LinkBeacon-Web-$id.${format.extension}")
     }
     fun prepare(document:WebExportDocument,format:WebExportFormat,delivery:WebExportDelivery):Boolean {
         if(busy) return false
         require(delivery!=WebExportDelivery.COPY || format==WebExportFormat.TXT)
         val id=UUID.randomUUID().toString()
         val frozen=document.copy(lines=document.lines.map {it.copy()})
-        saved["webExportId"]=id;saved["webExportFormat"]=format.name;saved["webExportChinese"]=document.chinese;saved["webExportLaunched"]=false
-        val request=WebExportRequest(id,format,delivery,WebExportPhase.PREPARING,"LinkBeacon-Web-$id.${format.extension}",document.chinese)
+        saved["webExportId"]=id;saved["webExportFormat"]=format.name;saved["webExportLaunched"]=false
+        val request=WebExportRequest(id,format,delivery,WebExportPhase.PREPARING,"LinkBeacon-Web-$id.${format.extension}")
         state.value=request
         build=viewModelScope.launch {
             try {
@@ -74,7 +74,7 @@ internal class WebExportViewModel internal constructor(private val saved:SavedSt
     fun finish(id:String) {
         if(state.value?.id!=id || state.value?.phase==WebExportPhase.WRITING) return
         build?.cancel();bytes=null;shareFile=null;state.value=null
-        saved["webExportId"]=null;saved["webExportFormat"]=null;saved["webExportChinese"]=null;saved["webExportLaunched"]=null
+        saved["webExportId"]=null;saved["webExportFormat"]=null;saved["webExportLaunched"]=null
     }
     /** Navigation can cancel work that has not launched a picker; launched writes keep their frozen bytes. */
     fun leaveBeforeLaunch() {state.value?.takeIf {it.phase in setOf(WebExportPhase.PREPARING,WebExportPhase.READY)}?.let {finish(it.id)}}

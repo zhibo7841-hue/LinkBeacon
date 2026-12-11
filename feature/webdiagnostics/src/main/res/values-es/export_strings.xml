@@ -1,0 +1,16 @@
+<resources>
+    <string name="web_export_open">Exportar resultados</string>
+    <string name="web_export_notice">Exporta una copia local con datos ocultos. Los destinos públicos y las observaciones siguen visibles. Revísala antes de compartir.</string>
+    <string name="web_export_copy">Copiar resultados</string>
+    <string name="web_export_txt">Guardar TXT</string>
+    <string name="web_export_markdown">Guardar Markdown (.md)</string>
+    <string name="web_export_pdf">Guardar PDF</string>
+    <string name="web_export_share">Compartir PDF</string>
+    <string name="web_export_close">Cerrar</string>
+    <string name="web_export_saved">Resultados guardados</string>
+    <string name="web_export_copied">Resultados copiados</string>
+    <string name="web_export_failed">No se pudieron exportar los resultados. El resultado original se conserva.</string>
+    <string name="web_export_expired">La exportación pendiente caducó. Selecciona Exportar resultados de nuevo.</string>
+    <string name="web_export_no_app">No hay aplicaciones compatibles para compartir.</string>
+    <string name="web_export_language_tag">es</string>
+</resources>

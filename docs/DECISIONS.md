@@ -1,5 +1,28 @@
 # Decision Log
 
+## Task 212 — v0.10.1 candidate preparation
+
+The frozen maintenance candidate uses version code 13, Android 12 as the minimum and target SDK 36. GitHub APKs use the existing app-signing key and Play bundles use the existing upload-key workflow. Final acceptance and publication are pending. The known published baseline is v0.10.0 (12); Play Console availability of code 13 still needs confirmation.
+
+## Task 211 — Five app languages for v0.10.1
+
+On 2026-12-11 the maintainer approved neutral Spanish (es) and Brazilian Portuguese (pt-BR) alongside Simplified Chinese, English and Bahasa Indonesia. Follow system uses Android resource matching. The language selection applies to accessible controls, structured results and locally generated reports. Exports retain the language selected at the start of the export. User-entered data and raw protocol evidence retain their original values.
+
+## Task 209 — LAN discovery evidence and Bahasa Indonesia
+
+Accepted on 2026-12-11 for maintenance QA. The release version decision is pending.
+
+- A routed TCP connection can succeed at an address the operator knows to be
+  unoccupied. Show routed TCP-only observations separately with their address
+  and port. Keep confirmed ICMP echo replies and local-link TCP connections as
+  discovery evidence. Apply the link-prefix check per target in custom ranges.
+- The app supports Bahasa Indonesia (BCP 47 `id`), including structured history,
+  accessible controls and local report exports. AppCompat owns the language
+  preference. User-entered values and stored historical evidence retain their
+  original content. External policy pages remain available in English and Chinese.
+- The isolated Android 12 QA build covers these two approved changes. The
+  maintainer will assess the candidate before a version or distribution change.
+
 ## Decision: v0.10.0 delivery completed across GitHub and Google Play
 
 - Recorded: 2026-11-05 / Task 207. This is the confirmation record date, not an

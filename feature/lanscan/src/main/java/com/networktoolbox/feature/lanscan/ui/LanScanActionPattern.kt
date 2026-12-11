@@ -6,6 +6,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.networktoolbox.core.designsystem.UiText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -147,6 +152,18 @@ internal fun LanScanSessionSummaryCard(
             }
         }
         Text(LanScannerPresentation.sessionSummary(session).resolve())
+        if (session.unconfirmedTcp.isNotEmpty()) {
+            var expanded by remember(session.sessionId) { mutableStateOf(false) }
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(if (expanded) stringResource(R.string.lan_hide_details) else
+                    stringResource(R.string.lan_unconfirmed_tcp, session.unconfirmedTcp.size))
+            }
+            if (expanded) {
+                Text(stringResource(R.string.lan_unconfirmed_tcp_help), style = MaterialTheme.typography.bodySmall)
+                Text(session.unconfirmedTcp.entries.sortedBy { com.networktoolbox.core.common.ipv4.IPv4Address.parse(it.key)?.value }
+                    .joinToString("\n") { (ip, port) -> "$ip · TCP $port" }, style = NetworkToolboxTextStyles.TechnicalData)
+            }
+        }
     }
 }
 

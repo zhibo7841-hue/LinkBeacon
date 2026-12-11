@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModelStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.networktoolbox.core.network.data.*
-import com.networktoolbox.core.network.ping.DefaultPingSessionEngine
 import com.networktoolbox.feature.lanscan.data.*
 import com.networktoolbox.feature.lanscan.domain.*
 import com.networktoolbox.feature.lanscan.presentation.*
@@ -38,7 +37,7 @@ class LanProgressiveNamesDeviceTest {
         val firstDiscovery = AtomicLong(-1); val firstLookup = AtomicLong(-1)
         val start = SystemClock.elapsedRealtime(); val store = ViewModelStore()
         val engine = DefaultLanDiscoveryEngine(AndroidLanHostProbe(
-            DefaultPingSessionEngine(AndroidPingSessionProbe()), AndroidTcpPortChecker(AndroidTcpConnector())))
+            AndroidTcpPortChecker(AndroidTcpConnector())))
         val lookup = AndroidReverseDnsResolver(CanonicalHostNameLookup { ip ->
             count.incrementAndGet()
             callsByIp.computeIfAbsent(ip) { AtomicInteger() }.incrementAndGet()

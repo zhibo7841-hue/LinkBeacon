@@ -1,0 +1,14 @@
+<resources>
+    <string name="subnet_title">Subnet IPv4</string>
+    <string name="subnet_input">Masukan</string>
+    <string name="subnet_address">Alamat IPv4/CIDR</string>
+    <string name="subnet_calculate">Hitung</string>
+    <string name="subnet_result">Hasil perhitungan</string>
+    <string name="subnet_completed">Selesai</string>
+    <string name="subnet_mask">Subnet mask</string>
+    <string name="subnet_network">Alamat jaringan</string>
+    <string name="subnet_broadcast">Alamat broadcast</string>
+    <string name="subnet_range">Rentang host yang dapat digunakan</string>
+    <string name="subnet_hosts">Host yang dapat digunakan</string>
+    <string name="subnet_invalid">Masukkan alamat IPv4 dan prefiks CIDR yang valid.</string>
+</resources>

@@ -295,7 +295,7 @@ internal fun HistoryRecord.structuredHistorySummary(): UiText {
         val count = detailJson.readJsonNumber("discoveredCount")?.toIntOrNull()
         val duration = detailJson.readJsonNumber("durationMs")?.toLongOrNull()
         if (count != null && count >= 0) return if (duration != null && duration >= 0) {
-            UiText(R.string.history_dynamic_lan_duration, count, String.format(Locale.ROOT, "%.1f", duration / 1000.0))
+            UiText(R.string.history_dynamic_lan_duration, count, duration / 1000.0)
         } else UiText(R.string.history_dynamic_lan_count, count)
     }
     // Legacy prose is never a lookup key and is never rewritten.

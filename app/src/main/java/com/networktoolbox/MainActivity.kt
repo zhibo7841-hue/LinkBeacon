@@ -117,6 +117,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.collect
 
@@ -480,7 +481,7 @@ class MainActivity : AppCompatActivity() {
         }
         enableEdgeToEdge()
         setContent {
-            val dashboardUiState by dashboardViewModel.uiState.collectAsState()
+            val dashboardUiState by dashboardViewModel.uiState.collectAsStateWithLifecycle()
             val webExportRequest by webExportViewModel.uiState.collectAsState()
             val rdapUiState by rdapViewModel.uiState.collectAsState()
             LaunchedEffect(webExportRequest?.id,webExportRequest?.phase) {
