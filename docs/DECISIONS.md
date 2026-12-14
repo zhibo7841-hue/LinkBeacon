@@ -1,16 +1,48 @@
 # Decision Log
 
+## Tasks 214–215 — v0.10.1 published on both channels
+
+On 2026-12-14 the maintainer confirmed Google Play availability. LinkBeacon
+`com.networktoolbox` now uses **v0.10.1** as its released baseline on GitHub
+and Google Play (`versionCode 13`, `minSdk 31`, `targetSdk 36`).
+
+- **Task 214** checked existing tracks, drafts and app bundles before uploading
+  the signed Task 212 bundle. Play accepted version code 13. The production
+  update used the existing English and Simplified Chinese store listings.
+  Submission 7 entered review on 2026-12-11.
+- **Task 215** checked Play Console in read-only mode. Production showed
+  `13 (0.10.1)` as **Available on Google Play**, with a release date of
+  2026-12-12. Submission activity showed **Published** for submission 7.
+  The exact review approval time was not verified.
+- The GitHub tag still points to `2450a48ef1bb084e7c82a5551fd470d0755e65e8`.
+  The public APK and SHA256SUMS.txt matched the Task 213 copies byte for byte.
+  The signed Play upload bundle has SHA-256
+  `7C6CB92B81BD8CA3432D0E45EB4E4C06BC3BCC7674506A7DE6219E548D86D90A`.
+
+The Android 12 automated and Android 17 manual checks below used the Task 212
+candidate APK. The APK generated and delivered by Google Play has not been
+independently verified or tested for installation or upgrade. Migration of
+favorites, device profile fields and Wake-on-LAN settings remains unverified.
+
+### Follow-up reminders
+
+Task 214 recorded Play's reminder to declare trader status by February 2027.
+The version 13 preview warned about a missing deobfuscation mapping file.
+The DEX optimization notice concerned version 12. Track these separately from
+the release decision. German and other languages, public internet speed test
+research and targetSdk 37 compatibility remain unassigned.
+
 ## Task 213 — v0.10.1 GitHub release
 
 On 2026-12-11 the maintainer approved the Task 212 candidate for publication. The v0.10.1 tag points to the frozen release source. The APK downloaded from the public release matched the approved candidate byte for byte. Its SHA-256 is `534FC9EC1CC7404C61914FC2F1B1C5EFBB6E1E4F72C33FBC829DA8F022C69634`. [Release notes and assets](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
 
 - On Android 12, automated device checks verified the in-place upgrade from v0.10.0, preservation of four History entries and the selected language, cold starts in all five languages, updated network details after a Wi-Fi change, and a routed TCP response excluded from the device count. No existing favorite, profile or Wake-on-LAN sample was visible for field-level migration verification.
 - The maintainer confirmed manual acceptance on Android 17 using the Task 212 official candidate APK. Individual pages and scenarios were not enumerated. Task 211-A's earlier Android 17 QA observations remain a separate record.
-- Google Play v0.10.1 is pending. The separately signed Task 212 upload bundle was retained. Availability of version code 13 across Play tracks and drafts remains unverified.
+- At the close of Task 213, the separately signed upload bundle awaited Play submission. Task 214 completed the version code check and submission.
 
 ## Task 212 — v0.10.1 candidate preparation
 
-The frozen maintenance candidate uses version code 13, Android 12 as the minimum and target SDK 36. GitHub APKs use the existing app-signing key and Play bundles use the existing upload-key workflow. Final acceptance and publication are pending. The known published baseline is v0.10.0 (12); Play Console availability of code 13 still needs confirmation.
+The frozen maintenance candidate uses version code 13, Android 12 as the minimum and target SDK 36. GitHub APKs use the existing app-signing key and Play bundles use the existing upload-key workflow. At this checkpoint v0.10.0 (12) was the published baseline. Maintainer acceptance, publication and the Play version code check followed in Tasks 213–215.
 
 ## Task 211 — Five app languages for v0.10.1
 
@@ -18,7 +50,7 @@ On 2026-12-11 the maintainer approved neutral Spanish (es) and Brazilian Portugu
 
 ## Task 209 — LAN discovery evidence and Bahasa Indonesia
 
-Accepted on 2026-12-11 for maintenance QA. The release version decision is pending.
+Accepted on 2026-12-11 for maintenance QA. Task 212 subsequently froze these changes for v0.10.1.
 
 - A routed TCP connection can succeed at an address the operator knows to be
   unoccupied. Show routed TCP-only observations separately with their address
@@ -28,8 +60,8 @@ Accepted on 2026-12-11 for maintenance QA. The release version decision is pendi
   accessible controls and local report exports. AppCompat owns the language
   preference. User-entered values and stored historical evidence retain their
   original content. External policy pages remain available in English and Chinese.
-- The isolated Android 12 QA build covers these two approved changes. The
-  maintainer will assess the candidate before a version or distribution change.
+- The isolated Android 12 QA build covered these two changes before the
+  signed candidate underwent final acceptance.
 
 ## Decision: v0.10.0 delivery completed across GitHub and Google Play
 

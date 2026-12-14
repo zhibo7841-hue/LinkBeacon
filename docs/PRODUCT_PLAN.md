@@ -161,34 +161,57 @@ category coverage require separate acceptance. See
 
 ## Roadmap
 
-**Current GitHub release (Task 213): v0.10.1.** The maintainer approved the final candidate. Google Play v0.10.1 is pending. The latest confirmed Play release is v0.10.0. [GitHub release and signed APK](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
+**Current release baseline — v0.10.1, published on GitHub and Google Play.**
+On 2026-12-14 the maintainer confirmed delivery on both channels. Play Console
+lists Production release `13 (0.10.1)` as available and submission 7 as
+published. [GitHub release and signed APK](https://github.com/zhibo7841-hue/LinkBeacon/releases/tag/v0.10.1)
 
-**Previous cross-channel release (2026-11-05 / Task 207): v0.10.0 —
+| Application ID | versionName | versionCode | minSdk | targetSdk |
+|---|---|---|---|---|
+| `com.networktoolbox` | `0.10.1` | 13 | 31 (Android 12) | 36 |
+
+### v0.10.1 delivery record
+
+The app supports English, Simplified Chinese, Indonesian, Spanish and
+Brazilian Portuguese. Users can also follow the system language. Localization
+covers tools, structured history and local TXT, Markdown and PDF reports.
+
+- **Task 209** separated routed TCP-only responses from confirmed devices
+  to reduce false positives and added Indonesian.
+- **Task 210** fixed the Home network refresh after switching connections.
+  Device names across subnets still depend on available naming evidence.
+- **Task 211** added Spanish and Brazilian Portuguese. Android 17 QA in
+  **211-A** identified layout and formatting issues. **211-B** fixed tool
+  descriptions, diagnosis summaries, scan terminology and localized duration
+  formatting, with targeted checks on Android 12.
+- **Task 212** froze the signed candidate. Automated checks on Android 12
+  covered the in-place upgrade, History, language selection, network refresh
+  and the routed LAN fix.
+- **Task 213** recorded the maintainer's manual acceptance of the candidate
+  on Android 17 and published the signed GitHub APK.
+- **Task 214** submitted the Play production update. **Task 215** confirmed
+  both releases. See [DECISIONS.md](DECISIONS.md) for verification limits,
+  including profile migration and testing of the APK delivered by Play.
+
+### Open items without a version assignment
+
+German and other languages remain candidates. Public internet speed testing
+remains a research topic. MTU, MTR, DNS Benchmark and IPv6 subnet calculation
+remain candidates. Track the Play trader declaration, deobfuscation mapping
+and build optimization reminders, and future targetSdk 37 work separately.
+These items have no approved implementation schedule or next-release scope.
+
+### Previous cross-channel release
+
+**v0.10.0 (2026-11-05 / Task 207) —
 Comprehensive Tester Feedback Optimization.** GitHub: **Published**;
 Google Play: **Published**, based on maintainer confirmation; bilingual privacy
 policy: **Published**. The v0.10.0 version cycle is formally delivered.
-Google Play Submission ID 5 has not been independently inspected in Console;
-its exact publication timestamp is unavailable and is not inferred from this
-record date. See [DECISIONS.md](DECISIONS.md) for evidence boundaries.
+At that checkpoint, submission 5 had not been independently inspected in
+Play Console. The confirmation date does not establish the exact publication
+time. See [DECISIONS.md](DECISIONS.md) for the original evidence.
 Approved scope is unchanged: dedicated ESP enhancements remain deferred under
 Task 192, Stage C is not included, and no v0.11.0 development is authorized.
-
-
-### v0.10.1 maintenance scope (Tasks 209–211, 2026-12-11)
-
-Task 209 approved two maintenance changes: correct false
-discoveries in routed custom IPv4 ranges and add Bahasa Indonesia throughout
-the app, including history presentation and locally generated reports. Both shipped in the signed v0.10.1 GitHub release.
-
-Task 211 adds neutral Spanish (`es`) and Brazilian Portuguese (`pt-BR`).
-Users can follow the system language or select Simplified Chinese, English,
-Bahasa Indonesia, Español or Português (Brasil). This covers the tools,
-structured history and local TXT, Markdown and PDF reports.
-
-Task 212 froze version 0.10.1 (code 13), minSdk 31, targetSdk 36. The Android 12 in-place upgrade, language switching, network refresh and routed LAN false-positive check passed. The maintainer also tested the official candidate APK on Android 17 and accepted it. Individual Android 17 scenarios were not recorded. See the Task 213 entry in [DECISIONS.md](DECISIONS.md) for verification limits.
-
-Google Play remains on v0.10.0 (version code 12) pending the separate Play release. Internet speed testing,
-MTU, MTR, DNS Benchmark and IPv6 subnet calculation remain candidates.
 
 ### V0.1
 

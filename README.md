@@ -20,9 +20,13 @@ remains `com.networktoolbox` to preserve upgrade continuity.
 
 ## Development status
 
-**GitHub v0.10.1 is available.** This maintenance release improves cross-subnet device discovery and refreshes network details when the connection changes. It adds Indonesian, Spanish and Brazilian Portuguese and improves translated text and number formatting.
+**LinkBeacon v0.10.1 is available on GitHub and Google Play.** This release
+reduces false positives when scanning across subnets and refreshes network
+details when you switch connections. It adds Indonesian, Spanish and Brazilian
+Portuguese and improves translated text and number formatting.
 
-Google Play currently offers v0.10.0. The v0.10.1 Play update is pending.
+This release (version code 13) requires Android 12 (API 31) or later and
+targets API 36.
 
 ### v0.10.0 — Clearer Network Insights
 
